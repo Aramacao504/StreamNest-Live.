@@ -1,0 +1,121 @@
+/* Use the approved surfaces and colors; improve access and reading sizes. */
+#studio:not([hidden]){display:flex;flex-direction:column;gap:12px}
+#studio .studio-workspace{height:auto;flex:1;min-height:0}
+.widget-switcher{display:flex;align-items:center;gap:16px;flex-wrap:wrap;flex:none;padding:12px 16px;border:1px solid #ffffff17;border-radius:16px;background:#171321}
+.widget-switcher>label{display:flex;align-items:center;gap:12px;margin:0;color:#e9e1f5;font-size:13px;font-weight:600;flex:1 1 330px;min-width:0}
+.widget-switcher select{margin:0;min-width:0;max-width:100%;width:250px;min-height:40px;flex:1;background:#211a2d;color:#f1eafa;font-size:14px;border:1px solid #c4a7ff55;border-radius:8px;padding:8px 12px}
+.widget-switcher>p{margin:0;color:#c6b9d6;font-size:12px;line-height:1.5;flex:1 1 180px}
+.widget-switcher>[data-create-widget]{font-size:13px;min-height:40px;padding:8px 12px;flex:none}
+.preview-panel>.hint,#overlayHint{font-size:12px;line-height:1.5;color:#c6bfd3}
+.address-row input,#overlayUrl{font-size:12px;color:#ded5ec;min-height:32px}
+.overlay-address .eyebrow{font-size:11px;color:#bfb2d0;letter-spacing:.04em}
+.command-row small,.field-help,.surface .field-help,.home-footnote,.home-widget-copy p{font-size:12px;line-height:1.6;color:#bfb4ce}
+.command-row span,.surface p{font-size:13px;line-height:1.6}
+.inspector label{font-size:12px}.inspector input,.inspector select{font-size:14px}
+.resource-line{font-size:11px}.widget-switcher :is(button,select):focus-visible{outline:2px solid #c4a7ff;outline-offset:3px}
+.mobile-menu-toggle{display:none}
+@media(max-width:720px){
+ .sidebar{min-height:56px}
+ #mobileMenuToggle{display:block;position:absolute;top:7px;right:10px;min-width:80px;min-height:44px;padding:8px 12px;border:1px solid #c4a7ff55;border-radius:10px;background:#251c33;color:#eadff8;font:600 14px Inter,system-ui,sans-serif}
+ .sidebar .brand,.sidebar-compact .sidebar .brand{width:calc(100% - 112px);min-height:58px}
+ .sidebar .sidebar-scroll{display:none!important}
+ .sidebar[data-menu-open=true] .sidebar-scroll{display:block!important;padding:8px 0 16px;max-height:65dvh;overflow:auto}
+ #studyNavigation{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;width:100%;margin:0;gap:8px;overflow:visible}
+ #studyNavigation .nav-item{width:auto!important;min-width:0;min-height:44px;height:auto;justify-content:flex-start;padding:10px;gap:9px;font-size:13px}
+ #studyNavigation .nav-label{display:inline!important;overflow-wrap:anywhere}
+ #studyNavigation .nav-item svg{width:18px;height:18px;flex:none}
+ #studyNavigation .nav-group-label,.sidebar[data-menu-open=true] .sidebar-scroll>.nav-caption{display:block!important;grid-column:1/-1;margin:8px 0 4px!important;font-size:11px!important}
+ .sidebar .library-heading,.sidebar .widget-search,.sidebar .widget-list,.sidebar #noWidgets{display:none!important}
+ .widget-switcher{padding:12px;gap:10px}
+ .widget-switcher>label{flex-basis:100%;display:block;font-size:13px}
+ .widget-switcher select{display:block;width:100%;margin-top:8px;min-height:44px;font-size:16px}
+ .widget-switcher>p{display:none}
+ .widget-switcher>[data-create-widget]{min-height:44px}
+ .preview-panel>.hint,#overlayHint{font-size:12px}
+ #overlayOpen{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+ #mobileMenuToggle:focus-visible,#studyNavigation .nav-item:focus-visible{outline:2px solid #c4a7ff;outline-offset:2px}
+}
+@media(min-width:721px){.widget-switcher{margin-right:calc(var(--right) + 16px)}}
+
+/* Editor refinement: canvas first, tools below, properties scroll separately. */
+body[data-page=studio]{--editor-gap:12px}
+#studio .preview-panel{gap:0}
+#studio .canvas-toolbar{position:static;transform:none;left:auto;bottom:auto;align-self:stretch;width:auto;max-width:none;border-radius:14px;margin:10px 0 0;padding:8px;gap:8px;flex-wrap:wrap}
+#studio .canvas-tools{flex-wrap:wrap;gap:4px;justify-content:center}
+#studio .canvas-edit-tools{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+body:not(.complete-likes-menu) .canvas-edit-tools{display:none!important}
+#studio #zoomActual{order:3}#studio #zoomFit{order:4}#studio .tool-divider{order:5}#studio .background-control{order:6}
+#studio .canvas-toolbar :is(button,select){min-height:34px}
+#studio .preview-viewport{inset:52px 12px 12px;align-items:normal;justify-content:normal;padding:12px}
+#studio .widget-canvas{margin:auto;overflow:hidden}
+#studio .canvas-label{top:12px;left:12px;right:12px;max-width:calc(100% - 24px);width:max-content;flex-wrap:wrap;letter-spacing:0}
+#studio .stage{min-height:240px}
+#studio .editor-status:not(p){min-height:28px;height:auto;flex-wrap:wrap;gap:8px;font-size:11px;padding:6px 8px;margin:0}
+#studio .overlay-address{padding-top:4px}
+#studio .preview-panel>.hint{margin-bottom:0}
+#studio .widget-switcher{padding:8px 12px;gap:8px}
+#studio .widget-switcher>label{font-size:12px;gap:8px;flex-basis:230px}
+#studio .widget-switcher select{min-height:36px;padding:6px 8px;font-size:13px}
+#expandCanvas{min-height:36px;font-size:12px;padding:6px 10px}
+body[data-page=studio] .inspector{display:flex;flex-direction:column;overflow:hidden}
+body[data-page=studio] .inspector>.inspector-heading{padding:16px 20px;flex-shrink:0}
+body[data-page=studio] .inspector-tabs{position:static;flex-shrink:0;padding-inline:20px}
+body[data-page=studio] :is(#configurePanel,#simulatePanel){min-height:0;overflow:auto;flex:1;padding:16px 20px;scrollbar-width:thin;scrollbar-color:#716080 transparent;scroll-padding-block:16px 130px}
+body.complete-likes-menu[data-page=studio] #configurePanel{padding:0;overflow:hidden}
+.widget-category{margin:0;border-bottom:1px solid #ffffff18}
+.widget-category>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;font-size:13px;font-weight:600;color:#e5d9f5}
+.widget-category>summary::-webkit-details-marker{display:none}
+.widget-category>summary::after{content:'';width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:4px;flex-shrink:0}
+.widget-category[open]>summary::after{transform:rotate(225deg)}
+.widget-category>summary:hover{color:#c4a7ff}
+.widget-category>summary:focus-visible{outline:2px solid #c4a7ff;outline-offset:2px;border-radius:4px}
+.widget-category>.widget-menu-section{margin:0;padding:0 0 18px;border:0}
+.widget-save-footer{position:sticky;bottom:-16px;z-index:3;background:#191522;border-top:1px solid #655476;padding:12px 0 16px;margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.inspector .widget-save-footer .editor-status{padding:0;margin:0;min-height:0;background:none;border:0;font-size:12px;color:#cec1de}
+.widget-save-footer :is(.primary,.secondary){min-height:40px;justify-content:center;font-size:13px}
+#widgetConfig{padding-bottom:0;border:0}
+@media(min-width:1050px){body[data-page=studio],body.complete-likes-menu[data-page=studio]{--right:360px}}
+@media(min-width:721px){body.canvas-expanded[data-page=studio] #studio{position:fixed;inset:16px;z-index:20;background:#14101e;padding:12px;border:1px solid #655476;border-radius:20px}body.canvas-expanded[data-page=studio] .inspector{display:none}body.canvas-expanded[data-page=studio] .studio-workspace{grid-template-columns:minmax(0,1fr)}body.canvas-expanded[data-page=studio] :is(.topbar,#notice,.widget-switcher){margin-right:0}}
+@media(max-width:720px){
+ #studio .preview-panel{min-height:560px}
+ #studio .stage{min-height:340px}
+ #studio .preview-viewport{inset:52px 8px 8px;padding:8px}
+ #studio .canvas-toolbar{border-radius:14px;margin-top:8px}
+ #studio .canvas-toolbar :is(button,select){min-height:44px}
+ #studio .inspector{max-height:none;overflow:visible}
+ body[data-page=studio] :is(#configurePanel,#simulatePanel){overflow:visible;flex:none;padding:16px}
+ body.complete-likes-menu[data-page=studio] #configurePanel{padding:0;min-height:700px}
+ #expandCanvas{display:none}
+ #studio .widget-switcher>label{flex-basis:100%;flex-wrap:wrap}
+ #studio .widget-switcher select{min-height:44px;font-size:16px}
+ .widget-category>summary{min-height:48px}
+ .widget-save-footer{bottom:0;padding-bottom:12px}
+ .widget-save-footer :is(.primary,.secondary){min-height:44px}
+}
+
+/* Iconos de navegación: mismo trazo y tamaño, incluso en la barra compacta. */
+.game-group summary>span:first-child svg{width:18px;height:18px;display:block}.sidebar-compact .game-items .widget-icon{display:grid}
+
+/* Keyboard navigation keeps the approved lilac focus treatment. */
+.skip-navigation{position:fixed;top:8px;left:12px;z-index:100;background:#c6a7ff;color:#171120;padding:12px 18px;border-radius:8px;transform:translateY(-160%)}
+.skip-navigation:focus{transform:none;outline:2px solid #fff;outline-offset:2px}
+#tiktokControls{display:contents}#tiktokControls[hidden]{display:none}
+#people{font-size:13px;font-weight:500;text-align:right}
+
+/* Three useful live figures; the widget total already belongs to the catalog. */
+.home-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:720px){
+ :is(#home,#widgets) .home-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#home,#widgets) .home-metrics article:last-child{grid-column:1/-1}
+ :is(#home,#widgets) .home-heading p{font-size:14px;line-height:1.5}
+ :is(#home,#widgets) .home-section-title{flex-wrap:wrap;gap:12px}
+ :is(#home,#widgets) .home-search{min-height:44px;max-width:none;width:100%;box-sizing:border-box}
+ :is(#home,#widgets) .home-search input{font-size:16px;min-width:0}
+ :is(#home,#widgets) .home-filters{gap:6px;flex-wrap:wrap}
+ :is(#home,#widgets) .home-filters button{min-height:44px;font-size:14px;padding:9px 12px}
+ :is(#home,#widgets) .home-widget h3{font-size:15px;line-height:1.35}
+ :is(#home,#widgets) .home-widget-copy p{font-size:14px;line-height:1.4}
+ :is(#home,#widgets) .home-widget-actions{gap:6px}
+ :is(#home,#widgets) .home-widget-actions :is(button,a){min-height:44px;font-size:14px;display:inline-flex;align-items:center;padding:8px;box-sizing:border-box}
+ :is(#home,#widgets) .home-metrics span{font-size:13px;line-height:1.4}
+}

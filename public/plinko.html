@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=400, initial-scale=1.0">
+<title>StreamNest · Plinko</title>
+
+
+
+
+
+
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  padding:0;
+  width:400px;
+  height:600px;
+  overflow:hidden;
+  background:transparent
+}
+
+body{
+  font-family:'Rajdhani',sans-serif;
+  color:#fff
+}
+
+#widget{
+  position:relative;
+  width:400px;
+  height:600px;
+  opacity:0;
+  transform:scale(0.95);
+  transition:opacity 0.4s ease, transform 0.4s ease;
+  pointer-events:none;
+}
+
+#widget.show{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+
+#c{
+  position:absolute;
+  left:0;
+  top:0;
+  width:400px;
+  height:600px;
+  display:block
+}
+
+#popup{
+  position:absolute;
+  z-index:50;
+  left:50%;
+  top:50%;
+  width:250px;
+  padding:20px 16px;
+  text-align:center;
+
+  --c:#ffd54a;
+
+  transform:translate(-50%,-50%) scale(.7);
+  opacity:0;
+  pointer-events:none;
+
+  border:2px solid var(--c);
+  border-radius:16px;
+
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.10),transparent 60%),
+    linear-gradient(160deg,#1e1043,#08051a);
+
+  box-shadow:
+    0 0 0 3px rgba(0,0,0,.6),
+    0 0 36px var(--c),
+    inset 0 0 22px rgba(255,255,255,.05);
+
+  transition:
+    opacity .22s ease,
+    transform .28s cubic-bezier(.3,1.5,.5,1);
+}
+
+#popup.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1)
+}
+
+.pw{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:6px;
+  color:#e9dcae
+}
+
+.pu{
+  margin-top:2px;
+  font-family:'Teko',sans-serif;
+  font-size:30px;
+  font-weight:600;
+  color:#fff
+}
+
+.pm{
+  margin-top:-6px;
+  font-family:'Teko',sans-serif;
+  font-size:64px;
+  font-weight:700;
+  line-height:1;
+  color:var(--c);
+  text-shadow:0 0 22px var(--c)
+}
+html{color-scheme:dark;background:transparent}
+</style>
+<style>:root{color-scheme:normal!important}html,body{background-color:transparent}</style></head>
+
+<body>
+
+<div id="widget">
+
+  <canvas id="c"></canvas>
+
+  <div id="popup">
+    <div class="pw">★ WINNER ★</div>
+    <div class="pu" id="pu">GAMER</div>
+    <div class="pm" id="pm">2x</div><div id="points" style="margin-top:10px;font-size:14px"></div>
+  </div>
+
+</div>
+
+<script src="/vendor/matter.min.js"></script><script src="/client.js"></script><script src="/plinko.js"></script>
+
+</body>
+</html>
+

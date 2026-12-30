@@ -1,0 +1,12 @@
+.crystal-chat-box{--chat-accent:#cbd0f5;--chat-text:#fff;--chat-font:system-ui,sans-serif;--chat-size:14px;--chat-gap:14px;font-family:var(--chat-font)}
+.crystal-chat-box .chat-message{font-size:var(--chat-size);overflow-wrap:anywhere}
+.crystal-chat-box .user-name{font-family:var(--chat-font)!important;color:var(--chat-accent)!important;text-transform:none}
+.crystal-chat-box.uppercase-names .user-name{text-transform:uppercase}
+.crystal-chat-box .message-text{color:var(--chat-text)!important}
+.crystal-chat-box .message-separator,.crystal-chat-box .header-title,.crystal-chat-box .header-icon{color:var(--chat-accent)}
+.crystal-chat-box .footer-enter-btn{background:var(--chat-accent)!important}
+.crystal-chat-box .chat-content-area{gap:var(--chat-gap)}
+.crystal-chat-box[data-layout=stacked] .user-name,.crystal-chat-box[data-layout=bubbles] .user-name{display:block}
+.crystal-chat-box[data-layout=stacked] .message-separator,.crystal-chat-box[data-layout=bubbles] .message-separator{display:none}
+.crystal-chat-box[data-layout=bubbles] .chat-message{background:rgba(255,255,255,.07)!important;padding:10px 12px;border-radius:12px}
+.crystal-chat-box [hidden]{display:none!important}

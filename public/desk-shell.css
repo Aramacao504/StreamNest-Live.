@@ -1,0 +1,71 @@
+/* Mesa StreamNest. Real application chrome; browser-source documents stay independent. */
+html[data-streamnest-interface=app][data-desk-theme] body{margin:0!important;overflow:auto!important;background:var(--fl-canvas)!important;color:var(--fl-text);min-height:100dvh}
+html[data-streamnest-interface=app] body::before{display:none!important}
+html[data-streamnest-interface=app] body .topbar{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:82px;padding:16px 3%!important;border:0!important;border-bottom:1px solid #c5bfde26!important;border-radius:0!important;background:#100d16!important;box-shadow:none!important;display:flex;gap:24px;flex-wrap:wrap;z-index:20}
+html[data-streamnest-interface=app] .topbar .brand{display:flex!important;align-items:center;gap:12px;min-width:155px;padding:0!important;margin:0!important;border:0!important;color:#f3eff8!important}
+html[data-streamnest-interface=app] .topbar .brand :is(b,strong){color:#fff!important}
+html[data-streamnest-interface=app] .topbar .brand img{width:34px;height:40px;object-fit:contain;filter:brightness(0) invert(1)}
+html[data-streamnest-interface=app] .topbar .brand small{color:#c5bfde!important}
+.desk-primary-nav{display:flex;align-items:center;gap:6px;flex:1}
+.desk-primary-nav a{color:#c5bfde;padding:12px 15px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;position:relative;white-space:nowrap}
+.desk-primary-nav a:hover{color:#fff;background:#211b2d}
+.desk-primary-nav a.active{color:#fff;background:#2d2440}
+.desk-primary-nav a.active::after{content:'';position:absolute;bottom:-17px;left:15px;right:15px;height:3px;background:#cbd0f5;border-radius:3px;box-shadow:0 -4px 16px #60519b88}
+html[data-streamnest-interface=app] .topbar-right{display:flex!important;margin-left:auto;gap:12px;flex-wrap:wrap}
+html[data-streamnest-interface=app] .topbar :is(.transport,.top-link){color:#c5bfde;font-size:12px}
+.desk-theme-control{display:flex;align-items:center;gap:8px;font-size:12px;color:#c5bfde!important}
+html[data-streamnest-interface=app] .topbar #deskThemeSelect{width:100px;min-height:40px;margin:0;background:#211b2d!important;color:#f3eff8!important;border:1px solid #6e608a!important;border-radius:8px;padding:8px;font-size:13px}
+html[data-streamnest-interface=app] body .desk-context{display:flex;align-items:center;min-height:58px;padding:8px 3%;gap:28px;background:var(--fl-surface-solid);border-bottom:1px solid var(--fl-line)}
+html[data-streamnest-interface=app] .desk-context .breadcrumb{color:var(--fl-secondary);font-size:12px;flex:none}
+html[data-streamnest-interface=app] .desk-context .breadcrumb b{color:var(--fl-text)}
+html[data-streamnest-interface=app] body .sidebar{position:static!important;inset:auto!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;display:block!important;flex:1}
+html[data-streamnest-interface=app] .sidebar[data-single=true]{display:none!important}
+html[data-streamnest-interface=app] body[data-desk-group=home] .desk-context,html[data-streamnest-interface=app] body[data-desk-group=community] .desk-context{display:none!important}
+html[data-streamnest-interface=app] .sidebar>*:not(#studyNavigation){display:none!important}
+html[data-streamnest-interface=app] #studyNavigation{position:static!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:6px!important;margin:0!important;padding:0!important;width:auto!important;max-width:none!important;overflow:visible!important}
+html[data-streamnest-interface=app] #studyNavigation .nav-item{position:relative!important;width:auto!important;min-width:0!important;height:40px!important;min-height:40px!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:8px!important;padding:8px 13px!important;border:0!important;border-radius:8px!important;color:var(--fl-secondary)!important;background:transparent!important;box-shadow:none!important;font-size:13px!important;text-decoration:none}
+html[data-streamnest-interface=app] #studyNavigation .nav-item.active{background:var(--fl-selected)!important;color:var(--fl-text)!important}
+html[data-streamnest-interface=app] #studyNavigation .nav-item:hover{background:var(--fl-raised)!important}
+html[data-streamnest-interface=app] #studyNavigation .nav-item::before,html[data-streamnest-interface=app] #studyNavigation .nav-item::after{display:none!important}
+html[data-streamnest-interface=app] #studyNavigation .nav-label{position:static!important;display:inline!important;clip-path:none!important;clip:auto!important;width:auto!important;height:auto!important;overflow:visible!important;white-space:nowrap!important}
+html[data-streamnest-interface=app] #studyNavigation svg{width:17px!important;height:17px!important;flex:none}
+html[data-streamnest-interface=app] #studyNavigation :is([hidden],.nav-group-label),html[data-streamnest-interface=app] .nav-tooltip,html[data-streamnest-interface=app] .context-sidebar{display:none!important}
+html[data-streamnest-interface=app] body #mainContent{position:static!important;inset:auto!important;margin:0 auto!important;padding:28px 3% 48px!important;max-width:1680px!important;width:100%!important;height:auto!important;min-height:calc(100dvh - 140px);overflow:visible!important;background:transparent!important;border:0!important;border-radius:0!important;display:block!important}
+html[data-streamnest-interface=app] #mainContent .page{padding:0!important;margin:0!important;max-width:none!important;width:100%}
+html[data-streamnest-interface=app] #mainContent .page[hidden]{display:none!important}
+html[data-streamnest-interface=app] #mainContent h1{font-family:var(--desk-display)!important;font-size:38px!important;line-height:1.1!important;letter-spacing:0!important;color:var(--fl-text)}
+html[data-streamnest-interface=app] #mainContent h2{font-family:var(--desk-display)!important;font-size:24px!important;letter-spacing:0!important;color:var(--fl-text)}
+html[data-streamnest-interface=app] #mainContent h3{font-family:var(--desk-display)!important;font-size:21px!important;color:var(--fl-text)}
+html[data-streamnest-interface=app] #mainContent :is(.page-heading,.home-heading,.community-heading,.connection-heading){margin:0 0 24px!important;padding:0!important}
+html[data-streamnest-interface=app] #mainContent :is(.surface,.library-sheet,.notifications-bar,.created-widget-card,.command-bot-panel,.rules-operation,.widget-switcher,.inspector,.command-editor){background:var(--fl-surface-solid)!important;border:1px solid var(--fl-line)!important;border-radius:14px!important;box-shadow:var(--fl-panel-depth)!important;color:var(--fl-text);backdrop-filter:none!important}
+html[data-streamnest-interface=app] #mainContent :is(.surface,.library-sheet){padding:22px!important}
+html[data-streamnest-interface=app] #mainContent :is(p,.field-help,.hint,.description,.surface p,.command-row small){color:var(--fl-secondary);font-size:13px;line-height:1.6}
+html[data-streamnest-interface=app] #mainContent :is(label,button,select,input,textarea){font-size:14px}
+html[data-streamnest-interface=app] #mainContent :is(button,.primary,.secondary){border-radius:8px;min-height:40px}
+html[data-streamnest-interface=app] #mainContent :is(.command-row,.action-row,.rule-row,.community-row){border-color:var(--fl-line);color:var(--fl-text);background:var(--fl-input)}
+html[data-streamnest-interface=app] #mainContent :is(.command-row:hover,.action-row:hover){background:var(--fl-raised)}
+html[data-streamnest-interface=app] #mainContent :is(.command-row span,.command-row b,.surface strong,.surface label){color:var(--fl-text)}
+html[data-streamnest-interface=app] #notice{background:var(--fl-raised);color:var(--fl-secondary);border-color:var(--fl-line);font-size:13px;padding:10px 3%}
+html[data-streamnest-interface=app] #studio .studio-workspace{grid-template-columns:minmax(0,1fr) 390px!important;gap:20px!important;align-items:start;min-height:620px}
+html[data-streamnest-interface=app] #studio .preview-panel{min-width:0;background:var(--fl-surface-solid)!important;border-color:var(--fl-line)!important;border-radius:14px!important}
+html[data-streamnest-interface=app] #studio :is(.inspector-heading,.widget-switcher,.widget-save-footer){background:var(--fl-surface-solid)!important;color:var(--fl-text)!important;border-color:var(--fl-line)!important}
+html[data-streamnest-interface=app] #studio :is(.preview-canvas,.widget-canvas){background-color:#100d16}
+html[data-streamnest-interface=app] #studio .inspector-heading{padding:14px!important}
+html[data-streamnest-interface=app] body.canvas-expanded[data-page=studio] #studio{background:var(--fl-canvas)!important;overflow:auto;z-index:50;padding:20px!important;border-radius:14px;border-color:var(--fl-line)}
+html[data-streamnest-interface=app] body.canvas-expanded[data-page=studio] #studio .studio-workspace{grid-template-columns:minmax(0,1fr)!important}
+html[data-streamnest-interface=app] #studio .widget-switcher{padding:12px 16px!important;margin-bottom:16px}
+html[data-streamnest-interface=app] #notificationEditor{border-radius:14px!important;border-color:var(--fl-line)!important}
+html[data-streamnest-interface=app] #mainContent .home-widget{padding:0!important;border-radius:14px!important;box-shadow:none!important}
+html[data-streamnest-interface=app] #mainContent .home-widget .home-widget-preview{border-radius:0!important;background:radial-gradient(ellipse at center,#211b2d,#100d16)!important}
+html[data-streamnest-interface=app] #mainContent .home-widget .home-widget-copy{padding:18px 18px 12px!important}
+html[data-streamnest-interface=app] #mainContent .home-widget .home-widget-actions{padding:0 18px 18px!important;gap:8px}
+html[data-streamnest-interface=app] #mainContent .stage{border-radius:10px!important;background-color:#100d16!important;background-image:linear-gradient(#c5bfde08 1px,transparent 1px),linear-gradient(90deg,#c5bfde08 1px,transparent 1px)!important;background-size:24px 24px!important;border-color:#c5bfde26!important}
+html[data-streamnest-interface=app] #mainContent .stage[data-background=light]{background:#eeeaf5!important}
+html[data-streamnest-interface=app] #mainContent .stage[data-background=dark]{background:#080808!important}
+html[data-streamnest-interface=app] #mainContent .canvas-label{background:#211b2d!important;color:#e8e2f3!important}
+html[data-streamnest-interface=app] #mainContent .canvas-help{color:#c5bfde!important}
+html[data-streamnest-interface=app] .skip-navigation:focus{z-index:100;background:var(--fl-accent);color:var(--fl-accent-ink)}
+html[data-streamnest-interface=app] #mobileMenuToggle{display:none!important}
+@media(max-width:1450px){html[data-streamnest-interface=app] .topbar .transport{display:none}.desk-primary-nav a{padding:12px 10px}.desk-theme-control>span{display:none}}
+@media(max-width:1000px){html[data-streamnest-interface=app] body .topbar{gap:14px;padding:14px 3%!important}.desk-primary-nav{order:3;flex-basis:100%}.desk-primary-nav a.active::after{bottom:-14px}html[data-streamnest-interface=app] .desk-context .breadcrumb{display:none}html[data-streamnest-interface=app] #studio .studio-workspace{grid-template-columns:minmax(0,1fr)!important}html[data-streamnest-interface=app] #studio .inspector{width:100%!important;max-width:none!important}}
+@media(max-width:620px){html[data-streamnest-interface=app] body #mainContent{padding:22px 16px 40px!important}html[data-streamnest-interface=app] body .topbar{padding:14px 16px!important;gap:12px}.desk-primary-nav{display:none;flex-direction:column;align-items:stretch;gap:4px}.desk-primary-nav a.active::after{display:none}body[data-desk-menu-open=true] .desk-primary-nav{display:flex}html[data-streamnest-interface=app] #mobileMenuToggle{display:block!important;position:static!important;inset:auto!important;min-width:64px;min-height:40px;background:#211b2d;color:#fff;border:1px solid #6e608a;border-radius:8px;padding:8px;font-size:13px;order:2}html[data-streamnest-interface=app] .topbar-right{gap:8px;flex:1;justify-content:flex-end}html[data-streamnest-interface=app] .topbar .brand{min-width:125px;flex:1}html[data-streamnest-interface=app] .topbar :is(.source-badge,.top-link){display:none}html[data-streamnest-interface=app] .desk-context{padding:8px 16px!important;overflow:auto}html[data-streamnest-interface=app] #studyNavigation{flex-wrap:wrap}html[data-streamnest-interface=app] #studyNavigation .nav-item{padding:8px 10px!important}html[data-streamnest-interface=app] #mainContent h1{font-size:32px!important}html[data-streamnest-interface=app] #mainContent :is(.surface,.library-sheet){padding:16px!important}.desk-theme-control{font-size:0}}

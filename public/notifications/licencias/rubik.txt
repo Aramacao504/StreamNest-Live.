@@ -1,0 +1,4 @@
+Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
+
+
+https://scripts.sil.org/OFL

@@ -1,0 +1,4 @@
+Copyright 2019 The Bebas Neue Project Authors (https://github.com/dharmatype/Bebas-Neue)
+
+
+http://scripts.sil.org/OFL

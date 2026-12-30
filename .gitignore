@@ -1,0 +1,30 @@
+# Local user state and secrets
+data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+secrets*
+euler-key.txt
+*.sbae
+*.sb
+# Dependencies / local runtimes / generated artifacts
+node_modules/
+runtime/
+test-results/
+coverage/
+dist/
+*.zip
+*.rar
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

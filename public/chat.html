@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamNest · Chat</title>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: transparent !important;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* DERECHA: NUEVA CAJA DE CHAT (ESTILO EXACTO DE TU OVERLAY) */
+        .crystal-chat-box {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 410px; /* Tu ancho exacto de 410px */
+            height: 610px; /* Tu altura exacta de 610px */
+            background: rgba(18, 14, 26, 0.85); 
+            border-radius: 28px; 
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Cabecera de la caja */
+        .cyber-chat-header-ambient {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: transparent;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .cyber-chat-header-ambient .header-title {
+            font-family: 'Share Tech Mono', monospace; /* Tu variable --font-tech */
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+
+        /* Detalle: Línea de cabecera lila claro exacto (#cbd0f5) */
+        .cyber-chat-header-ambient .header-line {
+            color: #cbd0f5;
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        /* Detalle: Icono de chat lila claro exacto (#cbd0f5) */
+        .cyber-chat-header-ambient .header-icon {
+            color: #cbd0f5;
+            display: flex;
+            align-items: center;
+            opacity: 0.9;
+        }
+
+        /* Área de visualización de mensajes */
+        .crystal-chat-viewport-ambient {
+            width: 100%;
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chat-content-area { 
+            width: 100%; 
+            height: 100%; 
+            background: transparent; 
+            position: relative; 
+            z-index: 5; 
+            display: flex;
+            flex-direction: column;
+            gap: 14px; 
+            overflow-y: hidden; /* Ajustado para ocultar scroll visual y manejarlo por JS */
+        }
+
+        /* Formato limpio para los mensajes de texto */
+        .chat-message {
+            background: transparent !important;
+            font-size: 14px;
+            line-height: 1.5;
+            word-wrap: break-word;
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+
+        .chat-message .user-name {
+            color: #cbd0f5 !important;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Detalle: Separador de mensajes lila claro exacto (#cbd0f5) */
+        .chat-message .message-separator {
+            color: #cbd0f5;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .chat-message .message-text {
+            color: #ffffff !important;
+            font-weight: 400;
+        }
+
+        /* Barra decorativa inferior de simulación de Input */
+        .chat-box-footer {
+            background-color: #0b0810; 
+            border-radius: 12px;
+            height: 44px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 4px 4px 14px;
+            box-sizing: border-box;
+            margin-top: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            flex-shrink: 0;
+        }
+
+        .footer-input-space {
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-input-space .lock-icon {
+            color: #312a3d; 
+        }
+
+        /* Detalle: Botón ENTER lila claro exacto (#cbd0f5) */
+        .footer-enter-btn {
+            background-color: #cbd0f5 !important;
+            color: #0b0810; 
+            font-family: 'Share Tech Mono', monospace; /* Tu variable --font-tech */
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1px;
+            height: 100%;
+            padding: 0 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    html{background:transparent;color-scheme:dark}.chat-message{flex-shrink:0}.no-motion *{animation:none!important;transition:none!important}.connection-state{font-size:10px;color:#b7a5d8}.footer-enter-btn{min-width:95px}
+</style>
+<style>:root{color-scheme:normal!important}html,body{background-color:transparent}</style><link rel="stylesheet" href="/likes-fonts.css"><link rel="stylesheet" href="/chat-style.css"></head>
+<body>
+
+    <section class="crystal-chat-box">
+        
+        <div class="cyber-chat-header-ambient">
+            <div class="header-title">
+                <span class="header-line">|</span> CHAT.
+            </div>
+            <div class="header-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="crystal-chat-viewport-ambient">
+            <div class="chat-content-area" id="log">
+                </div>
+        </div>
+
+        <div class="chat-box-footer">
+            <div class="footer-input-space">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lock-icon">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <div class="footer-enter-btn connection-state" id="status" role="status">Conectando…</div>
+        </div>
+
+    </section>
+
+    <script src="/client.js"></script><script type="module" src="/chat.js"></script>
+</body>
+</html>
+

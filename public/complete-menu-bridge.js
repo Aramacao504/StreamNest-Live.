@@ -1,0 +1,19 @@
+import './widget-editor.js';
+const frame=document.createElement('iframe');frame.id='completeLikesMenu';frame.title='Menú completo de edición de la barra';frame.src='/likes-complete-menu';frame.hidden=true;el('configurePanel').append(frame);
+function sync(){const active=el('overlayChoice').value==='likes';document.body.classList.toggle('complete-likes-menu',active);frame.hidden=!active;document.getElementById('arrangeAdornments')?.toggleAttribute('hidden',!active);}
+// Existing controllers keep their events; observe only selection and page visibility.
+el('overlayChoice').addEventListener('change',sync);addEventListener('hashchange',sync);document.querySelectorAll('[data-overlay],[data-open-widget],[data-create-widget]').forEach(button=>button.addEventListener('click',()=>queueMicrotask(sync)));
+let draft=null,editAdornments=false,guidesEnabled=true;
+const undo=document.createElement('button'),redo=document.createElement('button'),guideToggle=document.createElement('button');undo.textContent='Deshacer';redo.textContent='Rehacer';undo.disabled=redo.disabled=true;undo.id='undoBar';redo.id='redoBar';guideToggle.id='editorGuides';guideToggle.textContent='Guías';guideToggle.setAttribute('aria-pressed','true');for(const button of [undo,redo,guideToggle]){button.type='button';el('zoomFit').before(button);}undo.onclick=()=>frame.contentWindow?.postMessage({type:'streamnest-history',action:'undo'},location.origin);redo.onclick=()=>frame.contentWindow?.postMessage({type:'streamnest-history',action:'redo'},location.origin);guideToggle.onclick=()=>{guidesEnabled=!guidesEnabled;guideToggle.setAttribute('aria-pressed',String(guidesEnabled));preview();};
+
+el('zoomFit').parentElement.classList.add('bar-toolbox');
+const arrange=document.createElement('button');arrange.type='button';arrange.id='arrangeAdornments';arrange.textContent='Acomodar adornos';arrange.setAttribute('aria-pressed','false');el('zoomFit').before(arrange);
+arrange.onclick=()=>{editAdornments=!editAdornments;arrange.setAttribute('aria-pressed',String(editAdornments));arrange.textContent=editAdornments?'Terminar de acomodar':'Acomodar adornos';preview();};
+function preview(){el('overlayPreview').contentWindow?.postMessage({type:'streamnest-editor-guides',enabled:guidesEnabled},location.origin);el('overlayPreview').contentWindow?.postMessage({type:'streamnest-decoration-edit',enabled:editAdornments},location.origin);if(draft&&el('overlayChoice').value==='likes')el('overlayPreview').contentWindow?.postMessage({type:'streamnest-complete-design',design:draft},location.origin);}
+el('overlayPreview').addEventListener('load',preview);
+addEventListener('message',event=>{if(event.origin!==location.origin)return;
+ if(event.source===frame.contentWindow){if(event.data?.type==='streamnest-history-state'){undo.disabled=!event.data.undo;redo.disabled=!event.data.redo;return;}if(event.data?.type==='streamnest-align-group'){el('overlayPreview').contentWindow?.postMessage(event.data,location.origin);return;}if(event.data?.type==='streamnest-complete-draft'){draft=event.data.design;preview();const d=draft;const width=Math.max(800,Math.ceil(d.largo*d.zoom+100)),height=Math.max(200,Math.ceil(d.y+d.alto*d.zoom+100));Object.assign(overlayCatalog.likes,{width,height,size:width+' × '+height});if(el('overlayChoice').value==='likes'){el('canvasSize').textContent=width+' × '+height;el('propertySize').textContent=width+' × '+height+' px · Fondo transparente';el('overlayHint').textContent='Fuente de navegador · '+width+' × '+height+' · El diseño se aplica al guardar.';resizePreview();}}
+ else if(event.data?.type==='streamnest-complete-saved'){fetch('/api/state').then(r=>r.json()).then(render);}}
+ else if(event.source===el('overlayPreview').contentWindow&&['streamnest-complete-drag','streamnest-decoration-move','streamnest-decoration-select'].includes(event.data?.type))frame.contentWindow?.postMessage(event.data,location.origin);
+});
+sync();

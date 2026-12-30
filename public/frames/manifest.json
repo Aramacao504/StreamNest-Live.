@@ -1,0 +1,44 @@
+{
+  "laurel": {
+    "file": "laurel-v1.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "6390d75b0c40ae7b5d5a3c53d361e56d0c12d21f188d9954bb73f69a514b4ce5",
+    "approvedOriginal": false
+  },
+  "royal": {
+    "file": "royal-v1.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "5879d11be52731a5836de33907083394097c0335de0a6da98bf6bd3f32ab3a38",
+    "approvedOriginal": false
+  },
+  "ruby": {
+    "file": "ruby-v1.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "fa5a4379df30e449f16e1bfa0b9af07fd8de7086fe71e4665e04dec81beb19e6",
+    "approvedOriginal": true
+  },
+  "emerald": {
+    "file": "emerald-v1.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "f09cde8adcc1411a0fbdad1c39bbf7bf71f580e72edddc74bb4d5d6c75529fda",
+    "approvedOriginal": false
+  },
+  "silver": {
+    "file": "silver-v1.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "80f6417737dc826404dd60f37d78430c5a82bee14240b693dd1946a70a69fcd4",
+    "approvedOriginal": false
+  },
+  "bronze": {
+    "file": "bronze-v1.png",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "8d72f9ee67341f5297f5260c1dc01bbecafc0943fb506293b5d0a6c05dbe1587",
+    "approvedOriginal": false
+  }
+}

@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {propertyErrors,widgetErrors} from '../public/widget-rules.js';
+test('propiedades: límites y errores por campo',()=>{assert.deepEqual(propertyErrors({goal:1,scale:.5,chatLimit:25,rotateSeconds:120}),{});assert.deepEqual(Object.keys(propertyErrors({goal:NaN,scale:5,chatLimit:0,rotateSeconds:4})),['goal','chatLimit','rotateSeconds','scale']);});
+test('creación: mensaje, nombre y tamaño comprensibles',()=>{assert.deepEqual(widgetErrors({name:'Mi widget',text:'Hola',fontSize:40}),{});assert.deepEqual(Object.keys(widgetErrors({name:' ',text:'',fontSize:15})),['customName','customText','customFontSize']);});
+test('plantillas: dimensiones válidas y meta obligatoria solo para likes',()=>{const valid={name:'Meta',text:'Vamos',fontSize:36,width:1920,height:1080,source:'likes',goal:1000};assert.deepEqual(widgetErrors(valid),{});assert.deepEqual(Object.keys(widgetErrors({...valid,width:0,height:1,goal:NaN})),['customWidth','customHeight','customGoal']);assert.deepEqual(widgetErrors({...valid,source:'ranking',goal:NaN}),{});});

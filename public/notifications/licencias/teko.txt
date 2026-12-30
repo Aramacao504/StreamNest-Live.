@@ -1,0 +1,4 @@
+Copyright 2023 The Teko Project Authors (https://www.github.com/googlefonts/teko)
+
+
+http://scripts.sil.org/OFL

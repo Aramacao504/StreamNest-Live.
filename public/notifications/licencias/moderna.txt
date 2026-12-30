@@ -1,0 +1,4 @@
+Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
+
+
+http://scripts.sil.org/OFL

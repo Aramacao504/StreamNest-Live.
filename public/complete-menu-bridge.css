@@ -1,0 +1,9 @@
+body.complete-likes-menu #configurePanel{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0;flex:1}body.complete-likes-menu #configurePanel[hidden]{display:none}body.complete-likes-menu #config{display:none}#completeLikesMenu{border:0;width:100%;height:100%;min-height:360px;flex:1;background:transparent}#completeLikesMenu[hidden]{display:none}body.complete-likes-menu .inspector{display:flex;flex-direction:column;overflow:hidden}body.complete-likes-menu .inspector-tabs{flex-shrink:0}body.complete-likes-menu .inspector>.inspector-heading{flex-shrink:0}body.complete-likes-menu #configurePanel>form,body.complete-likes-menu #configurePanel>#editorMetrics{display:none!important}@media(min-width:1050px){body.complete-likes-menu[data-page=studio]{--right:420px}}
+
+body.complete-likes-menu #configurePanel>.field-help{display:none}
+
+body.complete-likes-menu #configurePanel>.inspector-footer{display:none}
+
+body.complete-likes-menu #overlayPreview{pointer-events:auto}#arrangeAdornments{font:inherit;border:1px solid #c4a7ff55;border-radius:8px;padding:6px 9px;background:#201a2c;color:#eee6ff;white-space:nowrap}#arrangeAdornments[aria-pressed=true]{background:#c4a7ff;color:#16121d}#arrangeAdornments[hidden]{display:none}
+
+.bar-toolbox{flex-wrap:wrap!important;justify-content:center;max-width:calc(100% - 24px);gap:5px!important}.bar-toolbox #undoBar,.bar-toolbox #redoBar,.bar-toolbox #editorGuides{font:inherit;background:#201a2c;color:#eaddff;border:1px solid #c4a7ff55;border-radius:7px;padding:5px 8px;white-space:nowrap}.bar-toolbox button:disabled{opacity:.4}body:not(.complete-likes-menu) #undoBar,body:not(.complete-likes-menu) #redoBar,body:not(.complete-likes-menu) #editorGuides{display:none}.bar-toolbox #editorGuides[aria-pressed=true]{border-color:#c4a7ff}

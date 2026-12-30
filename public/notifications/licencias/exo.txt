@@ -1,0 +1,4 @@
+Copyright 2013 The Exo 2 Project Authors (https://github.com/googlefonts/Exo-2.0)
+
+
+https://openfontlicense.org

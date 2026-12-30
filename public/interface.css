@@ -1,0 +1,265 @@
+/* StreamNest: reference composition, current palette, isolated from saved overlays. */
+:root{
+ --fl-night:#080808;--fl-canvas:#080808;--fl-glow:#60519b;--fl-lilac:#c5bfde;--fl-ice:#cbd0f5;--fl-surface:rgba(26,22,36,.90);--fl-surface-solid:#1a1624;--fl-raised:#2d263c;--fl-input:#100e16;
+ --fl-text:#f2eff8;--fl-secondary:#c5bfde;--fl-muted:#b4afc9;--fl-accent:#cbd0f5;--fl-accent-ink:#080808;--fl-selected:#352d49;
+ --fl-line:rgba(255,255,255,.10);--fl-line-strong:rgba(203,208,245,.45);--fl-error:#ffc2bc;--fl-error-bg:#301e25;
+ --fl-font:'Inter','Segoe UI Emoji','Segoe UI Symbol','Cambria Math','Segoe UI Historic','Segoe UI',sans-serif;
+ --fl-panel-fill:linear-gradient(145deg,#2c273a,#1c1827 46%,#15121e);
+ --fl-corner-border:linear-gradient(135deg,rgba(203,208,245,.70),rgba(96,81,155,.10) 25%,rgba(197,191,222,.07) 53%,rgba(96,81,155,.22) 76%,rgba(197,191,222,.60));
+ --fl-panel-depth:inset 0 1px 0 rgba(255,255,255,.10),0 15px 35px -25px rgba(0,0,0,.8);
+ --fl-radius-control:10px;--fl-radius-panel:28px;--fl-control-height:40px;
+ --shell-bg:var(--fl-canvas);--shell-panel:var(--fl-surface-solid);--shell-line:var(--fl-line);--shell-ink:var(--fl-text);--shell-muted:var(--fl-secondary);--shell-accent:var(--fl-accent);
+ --editor-accent:var(--fl-accent);--editor-muted:var(--fl-muted);--editor-error:var(--fl-error);--editor-border:var(--fl-line);--editor-space:16px;
+ --tx:var(--fl-text);--mu:var(--fl-muted);--ac:var(--fl-accent);--ln:var(--fl-line);--in:var(--fl-input);
+ color-scheme:dark;
+}
+html[data-streamnest-interface]{font-family:var(--fl-font);-webkit-font-smoothing:antialiased;scrollbar-color:#655879 var(--fl-night);scrollbar-width:thin}
+html[data-streamnest-interface] ::selection{background:#cbd0f544;color:var(--fl-text)}
+html[data-streamnest-interface] :is(button,input,select,textarea,[contenteditable=true]){font-family:var(--fl-font);caret-color:var(--fl-accent)}
+html[data-streamnest-interface] :is(button,a,summary,input,select,textarea,[contenteditable=true]):focus-visible{outline:2px solid var(--fl-accent);outline-offset:3px}
+html[data-streamnest-interface] :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--fl-accent)}
+html[data-streamnest-interface] :is(button,input,select,textarea):disabled{opacity:.45;cursor:not-allowed}
+html[data-streamnest-interface] :is(h1,h2,h3){font-family:var(--fl-font);letter-spacing:-.025em;text-wrap:balance}
+
+/* A single floating studio shell: the references' frame, rather than a full-bleed webpage. */
+html[data-streamnest-interface=app]{--rail:76px;--bar:76px}
+html[data-streamnest-interface=app] body{font:14px/1.5 var(--fl-font);color:var(--fl-text);isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 15% 0%,rgba(96,81,155,.48),transparent 60%),radial-gradient(ellipse at 95% 90%,rgba(96,81,155,.35),transparent 55%),#080808!important}
+html[data-streamnest-interface=app] body::before{content:'';position:fixed;inset:24px;border:1px solid var(--fl-line);border-radius:34px;background:radial-gradient(ellipse at 20% 5%,rgba(96,81,155,.28),transparent 65%),radial-gradient(ellipse at 96% 80%,rgba(96,81,155,.24),transparent 60%),#080808;z-index:-1;pointer-events:none;box-shadow:0 24px 70px -35px #000}
+html[data-streamnest-interface=app] body .topbar{inset:24px 24px auto;height:76px;background:linear-gradient(90deg,rgba(96,81,155,.13),rgba(8,8,8,.18));border:0;border-bottom:1px solid rgba(255,255,255,.045);border-radius:34px 34px 0 0;padding:0 28px;gap:26px;backdrop-filter:none}
+html[data-streamnest-interface=app] .topbar .brand{width:170px;min-width:170px;gap:12px}
+html[data-streamnest-interface=app] .topbar .brand-mark,html[data-streamnest-interface=app] .topbar .brand-mark img{width:29px;height:34px;background:none}
+html[data-streamnest-interface=app] .topbar .brand-name{font-size:15px;font-weight:600;letter-spacing:.02em}
+html[data-streamnest-interface=app] .topbar .brand-name small{font-size:8px;letter-spacing:.22em;color:var(--fl-muted)}
+html[data-streamnest-interface=app] .topbar .breadcrumb{font-size:14px;color:var(--fl-secondary)}
+html[data-streamnest-interface=app] .topbar .breadcrumb strong{font-weight:500;color:var(--fl-text)}
+html[data-streamnest-interface=app] .topbar .transport{font-size:11px;color:var(--fl-muted)}
+html[data-streamnest-interface=app] .source-badge{background:var(--fl-selected);border:1px solid var(--fl-line-strong);color:var(--fl-secondary);font-size:10px;padding:7px 12px;border-radius:9px}
+html[data-streamnest-interface=app] body .sidebar{inset:100px auto 24px 24px;height:calc(100dvh - 124px);width:76px;background:transparent;border:0;border-right:1px solid rgba(255,255,255,.045);border-radius:0 0 0 34px;padding:12px 10px!important;overflow-x:hidden;scrollbar-width:thin}
+html[data-streamnest-interface=app] body .sidebar nav{gap:8px}
+html[data-streamnest-interface=app] body .sidebar .nav-item{min-height:46px!important;height:46px;padding:0!important;display:flex!important;align-items:center;justify-content:center;position:relative;border:0;border-radius:13px;color:var(--fl-muted);background:transparent}
+html[data-streamnest-interface=app] body .sidebar .nav-item svg{width:21px;height:21px;stroke-width:1.6}
+html[data-streamnest-interface=app] body .sidebar .nav-item.active{color:var(--fl-accent);background:var(--fl-selected);box-shadow:inset 0 1px 0 rgba(197,191,222,.18)}
+html[data-streamnest-interface=app] body .sidebar .nav-item:hover{color:var(--fl-text);background:rgba(197,191,222,.09)}
+html[data-streamnest-interface=app] body .sidebar .nav-item .nav-label{position:absolute!important;width:1px!important;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html[data-streamnest-interface=app] body .sidebar .nav-caption{display:none!important}
+html[data-streamnest-interface=app] body main,html[data-streamnest-interface=app] body.sidebar-compact main,html[data-streamnest-interface=app] body.context-collapsed main{position:fixed;inset:100px 24px 24px 100px;margin:0;height:auto;padding:24px 28px 32px;min-height:0;max-width:none;overflow:auto;scrollbar-width:thin;border-radius:0 0 32px 0}
+html[data-streamnest-interface=app] :is(#home,#widgets,#commands,#actions,#rules,#reader,#community,#connection){width:100%;max-width:1540px;margin-inline:auto;padding:0;min-width:0}
+html[data-streamnest-interface=app] #notice{border:0!important;background:transparent!important;color:var(--fl-muted)!important;font-size:12px!important;padding:0 0 16px!important;margin:0!important}
+html[data-streamnest-interface=app] #notice.context-notice:not(.error){display:none}
+html[data-streamnest-interface=app] #notice.error{color:var(--fl-error)!important;padding:12px 16px!important;border:1px solid #ffc2bc55!important;background:var(--fl-error-bg)!important;border-radius:10px}
+html[data-streamnest-interface=app] .nav-tooltip{position:fixed;z-index:90;pointer-events:none;padding:8px 12px;border:1px solid var(--fl-line-strong);border-radius:9px;background:var(--fl-raised);color:var(--fl-text);font:400 12px/1.4 var(--fl-font);box-shadow:0 6px 18px #0005;transform:translateY(-50%)}
+
+/* The same type and controls throughout, with quieter headings and stronger surfaces. */
+html[data-streamnest-interface=app] #mainContent :is(.page-heading,.home-heading,.community-heading,.connection-heading){display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 26px}
+html[data-streamnest-interface=app] #mainContent .page-heading{display:block}
+html[data-streamnest-interface=app] #mainContent :is(.eyebrow,.page-heading .eyebrow){display:none}
+html[data-streamnest-interface=app] #mainContent h1{font:600 24px/1.3 var(--fl-font);color:var(--fl-text);margin:0 0 8px}
+html[data-streamnest-interface=app] #mainContent h2{font:500 18px/1.4 var(--fl-font);color:var(--fl-text);margin:0 0 12px}
+html[data-streamnest-interface=app] #mainContent h3{font:500 16px/1.4 var(--fl-font);color:var(--fl-text)}
+html[data-streamnest-interface=app] #mainContent :is(p,.field-help){font:400 13px/1.65 var(--fl-font);color:var(--fl-secondary);max-width:75ch}
+html[data-streamnest-interface=app] #mainContent :is(.surface,.library-sheet,.home-session-panel,.notifications-bar,.created-widget-card){background:var(--fl-panel-fill);border:1px solid var(--fl-line);border-radius:28px;box-shadow:var(--fl-panel-depth);padding:26px;min-width:0}
+html[data-streamnest-interface=app] #mainContent :is(.surface,.library-sheet)>:first-child{margin-top:0}
+html[data-streamnest-interface=app] #mainContent :where(button,.primary,.secondary):where(:not([role=switch]):not(.rank-frame-choice):not(.widget-item)){font:500 13px/1.4 var(--fl-font);min-height:40px;border-radius:10px;padding:9px 14px}
+html[data-streamnest-interface=app] #mainContent :is(.primary,button.primary){background:linear-gradient(160deg,rgba(255,255,255,.14),transparent),var(--fl-accent);border:1px solid rgba(255,255,255,.18);color:var(--fl-accent-ink);box-shadow:0 5px 16px -12px var(--fl-accent)}
+html[data-streamnest-interface=app] #mainContent .primary:hover:not(:disabled){filter:brightness(1.08)}
+html[data-streamnest-interface=app] #mainContent :is(.secondary,.card-copy,.edit-widget):not([role=switch]){background:linear-gradient(150deg,rgba(255,255,255,.07),transparent),rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.18);color:var(--fl-text);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+html[data-streamnest-interface=app] #mainContent :is(.secondary,.card-copy,.edit-widget):hover:not(:disabled){border-color:var(--fl-line-strong);background:var(--fl-selected)}
+html[data-streamnest-interface=app] #mainContent :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea,.message-composer){background:var(--fl-input);color:var(--fl-text);border:1px solid var(--fl-line);border-radius:10px;min-height:42px;padding:10px 12px;font:400 14px/1.45 var(--fl-font);max-width:100%}
+html[data-streamnest-interface=app] #mainContent :is(input,textarea)::placeholder{color:var(--fl-muted);opacity:1}
+html[data-streamnest-interface=app] #mainContent :is(label,.inspector label){font:400 13px/1.5 var(--fl-font);color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #mainContent :is(input,select,textarea)[aria-invalid=true]{border-color:var(--fl-error)}
+html[data-streamnest-interface=app] :is(.editor-status,.action-impact,.message-example,.command-test-feedback){background:rgba(0,0,0,.14);border-color:var(--fl-line);border-radius:12px;color:var(--fl-secondary);font-size:12px;line-height:1.6}
+html[data-streamnest-interface=app] .editor-status:is([data-state=dirty],[data-state=saving],[data-state=saved]){color:var(--fl-secondary);border-color:var(--fl-line-strong)}
+html[data-streamnest-interface=app] :is(.editor-status[data-state=error],.field-error,.form-errors){color:var(--fl-error);border-color:#ffc2bc55}
+
+/* Lists replace the old pile of identical floating cards. The editor is the secondary column. */
+html[data-streamnest-interface=app] #mainContent :is(.commands-layout,.actions-layout,.rules-layout,.reader-layout,.community-admin,.connection-layout){gap:24px;align-items:start}
+html[data-streamnest-interface=app] #mainContent .commands-layout{grid-template-columns:minmax(0,1fr) minmax(350px,.52fr)}
+html[data-streamnest-interface=app] #mainContent :is(.command-list,.rules-list){display:flex;flex-direction:column;gap:0}
+html[data-streamnest-interface=app] #mainContent .command-row{background:transparent;border:0;border-bottom:1px solid var(--fl-line);border-radius:0;padding:18px 0;box-shadow:none;min-height:82px}
+html[data-streamnest-interface=app] #mainContent .command-row:last-child{border-bottom:0}
+html[data-streamnest-interface=app] #mainContent .command-row strong{font-weight:500}
+html[data-streamnest-interface=app] #mainContent .command-row small{font-size:12px;color:var(--fl-muted)}
+html[data-streamnest-interface=app] #mainContent .command-editor{position:sticky;top:120px}
+html[data-streamnest-interface=app] #mainContent .command-editor .inspector-heading{padding:0 0 16px;background:none;border:0;margin:0}
+html[data-streamnest-interface=app] #mainContent :is(.command-test-panel,.command-results){margin-top:24px}
+html[data-streamnest-interface=app] #mainContent .command-bot-panel{margin:0 0 24px;padding:18px 22px;background:var(--fl-surface-solid);border:1px solid var(--fl-line);border-radius:18px;display:grid;grid-template-columns:1fr auto;gap:8px 20px}
+html[data-streamnest-interface=app] #mainContent .command-bot-panel h2{font-size:15px;margin:0 0 4px}
+html[data-streamnest-interface=app] #mainContent .command-bot-panel p{margin:4px 0;font-size:12px}
+html[data-streamnest-interface=app] #mainContent .command-bot-panel details{grid-column:1/-1}
+html[data-streamnest-interface=app] #mainContent .rules-operation{background:var(--fl-surface-solid);padding:18px 22px;border-radius:18px;border:1px solid var(--fl-line);margin-bottom:24px}
+html[data-streamnest-interface=app] #mainContent :is(.rules-list article,.reader-playing){background:none;border:0;border-bottom:1px solid var(--fl-line);border-radius:0;box-shadow:none}
+html[data-streamnest-interface=app] #mainContent .reader-playing{padding:22px 0;margin-top:20px}
+html[data-streamnest-interface=app] .source-pill{color:var(--fl-muted);font-size:11px;background:rgba(255,255,255,.03);border:1px solid var(--fl-line);border-radius:7px;padding:5px 9px}
+html[data-streamnest-interface=app] :is(.command-count,.home-metrics strong,.community-person-header strong,#ranking b){font-variant-numeric:tabular-nums}
+
+/* A gallery, rather than little admin cards: large previews, concise footers. */
+html[data-streamnest-interface=app] #widgets .home-widgets{gap:22px;grid-template-columns:repeat(auto-fill,minmax(265px,1fr))}
+html[data-streamnest-interface=app] #mainContent .home-widget{background:var(--fl-panel-fill);border:1px solid var(--fl-line);border-radius:26px;box-shadow:var(--fl-panel-depth);overflow:hidden;padding:10px;display:flex;flex-direction:column;min-height:320px}
+html[data-streamnest-interface=app] #mainContent .home-widget .home-widget-preview{min-height:160px;border:0;border-radius:19px;background:radial-gradient(ellipse at center,rgba(197,191,222,.12),transparent 75%),var(--fl-night)}
+html[data-streamnest-interface=app] #mainContent .home-widget .home-widget-copy{padding:18px 12px 12px;flex:1}
+html[data-streamnest-interface=app] #mainContent .home-widget h3{margin:0 0 5px;font-size:17px}
+html[data-streamnest-interface=app] #mainContent .home-widget .home-widget-actions{padding:0 12px 12px;margin-top:auto;gap:10px;flex-wrap:wrap}
+html[data-streamnest-interface=app] #mainContent .home-widget:hover{border-color:var(--fl-line-strong)}
+html[data-streamnest-interface=app] #widgets .home-filters{gap:6px;margin-block:20px 26px}
+html[data-streamnest-interface=app] #widgets .home-filters button{background:transparent;border:1px solid transparent;color:var(--fl-secondary);border-radius:20px;min-height:34px;padding:7px 14px}
+html[data-streamnest-interface=app] #widgets .home-filters button[aria-pressed=true]{background:var(--fl-selected);border-color:var(--fl-line-strong);color:var(--fl-text)}
+html[data-streamnest-interface=app] #widgets .home-search{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;width:270px;min-height:42px;padding:0 12px;border:1px solid var(--fl-line);border-radius:10px;background:var(--fl-input)}
+html[data-streamnest-interface=app] #widgets .home-search svg{width:17px;height:17px;flex:none;color:var(--fl-muted)}
+html[data-streamnest-interface=app] #widgets .home-search #homeSearch{width:100%;min-width:0;margin:0;padding:10px 0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:none}
+html[data-streamnest-interface=app] #widgets .home-search:focus-within{outline:2px solid var(--fl-accent);outline-offset:3px}
+
+/* Studio workspace: broad stage with a distinct, well-organized properties panel. */
+html[data-streamnest-interface=app] body[data-page=studio] #studio .studio-workspace{grid-template-columns:minmax(460px,1fr) minmax(390px,430px);gap:24px;align-items:start}
+html[data-streamnest-interface=app] #studio .widget-switcher{background:none;border:0;border-bottom:1px solid var(--fl-line);border-radius:0;padding:0 0 20px;gap:20px;margin:0 0 12px}
+html[data-streamnest-interface=app] .widget-switcher>label{font-size:13px;font-weight:400;flex:1 1 300px}
+html[data-streamnest-interface=app] .widget-switcher .editor-back{display:inline-flex;align-items:center;min-height:40px;color:var(--fl-secondary);text-underline-offset:4px;font-size:12px}
+html[data-streamnest-interface=app] #studio .preview-panel{background:var(--fl-panel-fill);border:1px solid var(--fl-line);border-radius:28px;box-shadow:var(--fl-panel-depth);padding:16px;min-height:680px}
+html[data-streamnest-interface=app] #studio #previewStage{border:1px solid var(--fl-line);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);background-color:var(--fl-night)}
+html[data-streamnest-interface=app] #studio .inspector{position:relative;inset:auto;width:100%;height:max(680px,calc(100dvh - 200px));min-height:680px;max-height:none;background:var(--fl-panel-fill)!important;border:1px solid var(--fl-line)!important;border-radius:28px;box-shadow:var(--fl-panel-depth);overflow:hidden;backdrop-filter:none}
+html[data-streamnest-interface=app] #studio .inspector-heading{background:none;border:0;padding:24px!important}
+html[data-streamnest-interface=app] #studio .inspector-heading p{font-size:12px;color:var(--fl-muted)}
+html[data-streamnest-interface=app] #studio .inspector-tabs{background:none;border-color:var(--fl-line);padding-inline:20px}
+html[data-streamnest-interface=app] #studio .inspector-tabs .active{border-color:var(--fl-accent);color:var(--fl-text)}
+html[data-streamnest-interface=app] #studio .canvas-toolbar{background:none;border:0;border-bottom:1px solid var(--fl-line);border-radius:0;padding:16px 0;gap:8px;flex-wrap:wrap}
+html[data-streamnest-interface=app] #studio :is(.widget-category,.widget-menu-section){background:transparent;border-color:var(--fl-line);border-radius:12px}
+html[data-streamnest-interface=app] #studio .widget-category>summary{padding:16px;font-size:13px;font-weight:500;letter-spacing:0}
+html[data-streamnest-interface=app] #studio .widget-save-footer{background:var(--fl-surface-solid);border-color:var(--fl-line)}
+html[data-streamnest-interface=app] #studio :is(.overlay-address,.preview-panel>.hint){margin-inline:0}
+html[data-streamnest-interface=app] #studio .preview-panel>.hint{font-size:11px;color:var(--fl-muted)}
+html[data-streamnest-interface=app] #studio .overlay-address .eyebrow{display:block;font-size:10px;letter-spacing:.05em;color:var(--fl-muted)}
+html[data-streamnest-interface=app] body[data-page=notifications] #notifications{gap:20px}
+html[data-streamnest-interface=app] #mainContent .notifications-bar{padding:20px 26px;gap:16px;background:transparent;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--fl-line)}
+html[data-streamnest-interface=app] .notifications-bar strong{font-size:22px!important;font-weight:500}
+html[data-streamnest-interface=app] body[data-page=notifications] #notificationEditor{border:1px solid var(--fl-line);border-radius:28px;background:var(--fl-surface-solid);height:max(640px,calc(100dvh - 240px));min-height:640px}
+
+/* Embedded settings inherit the same workbench; the actual widget remains untouched. */
+html[data-streamnest-interface=likes] body{background:var(--fl-surface-solid);font:14px/1.5 var(--fl-font);color:var(--fl-text)}
+html[data-streamnest-interface=likes] .pn{background:transparent;border-color:var(--fl-line);backdrop-filter:none}
+html[data-streamnest-interface=likes] :is(.hd,.tabs,.ft){background:var(--fl-surface-solid);border-color:var(--fl-line)}
+html[data-streamnest-interface=likes] .tabs{gap:0;padding:4px 8px}
+html[data-streamnest-interface=likes] .tab{font:400 12px/1.4 var(--fl-font);min-height:54px;color:var(--fl-muted)}
+html[data-streamnest-interface=likes] .tab.on{color:var(--fl-accent);border-color:var(--fl-accent)}
+html[data-streamnest-interface=likes] .bd{padding:20px;gap:16px}
+html[data-streamnest-interface=likes] details.g{border:1px solid var(--fl-line);border-radius:14px;background:rgba(255,255,255,.02)}
+html[data-streamnest-interface=likes] summary{font:500 13px/1.5 var(--fl-font);padding:16px}
+html[data-streamnest-interface=likes] .fs{padding:0 16px 16px;gap:16px}
+html[data-streamnest-interface=likes] :is(.l,.d){color:var(--fl-secondary);line-height:1.5}
+html[data-streamnest-interface=likes] .d{font-size:12px}
+html[data-streamnest-interface=likes] :is(.bt,.seg button,.ch button){font:400 13px/1.4 var(--fl-font);min-height:40px;border-radius:10px;background:rgba(255,255,255,.04);border-color:var(--fl-line);color:var(--fl-text)}
+html[data-streamnest-interface=likes] :is(.seg button.on,.ch button.on){background:var(--fl-selected);border-color:var(--fl-line-strong)}
+html[data-streamnest-interface=likes] .bt.pr{background:var(--fl-accent);color:var(--fl-accent-ink);border-color:transparent}
+html[data-streamnest-interface=likes] :is(input:not([type=range]):not([type=color]):not([type=file]):not([type=checkbox]),select,textarea){min-height:40px;background:var(--fl-input);color:var(--fl-text);border:1px solid var(--fl-line);border-radius:10px;font:400 14px/1.4 var(--fl-font);padding:10px 12px}
+html[data-streamnest-interface=likes] .dz{border-color:var(--fl-line-strong);background:transparent;border-radius:10px}
+html[data-streamnest-interface=notifications] body{font-family:var(--fl-font)}
+html[data-streamnest-interface=notifications] #streamnestEditor{font:14px/1.5 var(--fl-font);background:var(--fl-panel-fill);color:var(--fl-text);border:1px solid var(--fl-line);border-radius:28px;box-shadow:var(--fl-panel-depth)}
+html[data-streamnest-interface=notifications] #streamnestEditor .f-head{padding:24px;background:none;border-color:var(--fl-line)}
+html[data-streamnest-interface=notifications] #streamnestEditor .f-head h1{font:500 20px/1.3 var(--fl-font);color:var(--fl-text);margin:0 40px 8px 0}
+html[data-streamnest-interface=notifications] #streamnestEditor :is(.f-head p,.f-field,.f-deco-note){font:400 13px/1.6 var(--fl-font);color:var(--fl-secondary)}
+html[data-streamnest-interface=notifications] #streamnestEditor .f-editor-group{margin:0 16px 12px;border:1px solid var(--fl-line);border-radius:14px;overflow:hidden}
+html[data-streamnest-interface=notifications] #streamnestEditor .f-editor-group>summary{padding:16px;background:none;font:500 13px/1.5 var(--fl-font);letter-spacing:0;color:var(--fl-text)}
+html[data-streamnest-interface=notifications] #streamnestEditor .f-section{padding:4px 16px 20px;border-color:var(--fl-line)}
+html[data-streamnest-interface=notifications] #streamnestEditor :is(input:not([type=checkbox]):not([type=color]):not([type=range]),select,textarea){background:var(--fl-input);color:var(--fl-text);border:1px solid var(--fl-line);border-radius:10px;padding:10px 12px;min-height:40px;font:400 14px/1.5 var(--fl-font)}
+html[data-streamnest-interface=notifications] #streamnestEditor button{font:400 13px/1.4 var(--fl-font);border-radius:10px;min-height:40px}
+html[data-streamnest-interface=notifications] #streamnestEditor :is(.f-theme,.f-button){background:rgba(255,255,255,.04);border-color:var(--fl-line);color:var(--fl-text)}
+html[data-streamnest-interface=notifications] #streamnestEditor .f-theme[aria-pressed=true]{background:var(--fl-selected);border-color:var(--fl-line-strong);box-shadow:none}
+html[data-streamnest-interface=notifications] #streamnestEditor .f-editor-savebar{background:var(--fl-surface-solid);border-color:var(--fl-line);padding:20px 24px}
+html[data-streamnest-interface=notifications] #streamnestEditor .f-primary{background:var(--fl-accent);color:var(--fl-accent-ink);border-color:transparent}
+html[data-streamnest-interface=notifications] :is(.f-stage-title,.f-stage-footer,.f-stage-controls,.f-manual-toolbar){font-family:var(--fl-font);color:var(--fl-secondary)}
+
+@media(max-width:1150px){
+ html[data-streamnest-interface=app] body main,html[data-streamnest-interface=app] body.sidebar-compact main,html[data-streamnest-interface=app] body.context-collapsed main{padding-inline:20px}
+ html[data-streamnest-interface=app] body[data-page=studio] #studio .studio-workspace{grid-template-columns:minmax(0,1fr)}
+ html[data-streamnest-interface=app] #mainContent .commands-layout{grid-template-columns:minmax(0,1fr) minmax(320px,.65fr)}
+}
+@media(max-width:900px){html[data-streamnest-interface=app] #mainContent :is(.commands-layout,.reader-layout){grid-template-columns:minmax(0,1fr)}html[data-streamnest-interface=app] #mainContent .command-editor{position:relative;top:auto}}
+@media(max-width:720px){
+ :root{--fl-control-height:44px}
+ html[data-streamnest-interface=app] body{overflow:auto}
+ html[data-streamnest-interface=app] body::before{inset:0;border:0;border-radius:0}
+ html[data-streamnest-interface=app] body .topbar{inset:0 0 auto;height:68px;border-radius:0;background:var(--fl-night);padding:0 18px;gap:12px}
+ html[data-streamnest-interface=app] .topbar .brand{width:auto;min-width:0}
+ html[data-streamnest-interface=app] .topbar .brand-name{font-size:12px}
+ html[data-streamnest-interface=app] body main,html[data-streamnest-interface=app] body.sidebar-compact main,html[data-streamnest-interface=app] body.context-collapsed main{position:static;inset:auto;margin:0;padding:90px 18px 28px;height:auto;min-height:100dvh;overflow:visible;border-radius:0}
+ html[data-streamnest-interface=app] body .sidebar[data-menu-open=true]{inset:68px auto 0 0;width:min(280px,calc(100vw - 32px));height:calc(100dvh - 68px);border:1px solid var(--fl-line);border-radius:0 22px 22px 0;background:var(--fl-surface-solid);padding:12px!important}
+ html[data-streamnest-interface=app] body .sidebar[data-menu-open=true] .nav-item{display:flex!important;flex-direction:row;justify-content:flex-start;height:auto;min-height:48px!important;padding:12px!important;gap:14px}
+ html[data-streamnest-interface=app] body .sidebar[data-menu-open=true] .nav-item .nav-label{position:static!important;width:auto!important;height:auto;overflow:visible;clip-path:none;white-space:normal;font:400 14px/1.4 var(--fl-font)}
+ html[data-streamnest-interface=app] #mainContent :is(.page-heading,.home-heading){gap:16px;flex-wrap:wrap;margin-bottom:22px}
+ html[data-streamnest-interface=app] #mainContent h1{font-size:24px}
+ html[data-streamnest-interface=app] #mainContent :is(.surface,.library-sheet,.created-widget-card){padding:22px;border-radius:24px}
+ html[data-streamnest-interface=app] #mainContent :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea){font-size:16px;min-height:44px}
+ html[data-streamnest-interface=app] #mainContent :is(button,.primary,.secondary):not([role=switch]){min-height:44px;font-size:14px}
+ html[data-streamnest-interface=app] #widgets .home-search{width:100%;flex-basis:100%}
+ html[data-streamnest-interface=app] #studio .widget-switcher{flex-wrap:wrap;gap:12px}
+ html[data-streamnest-interface=app] #studio .widget-switcher>label{flex-wrap:wrap;flex-basis:100%}
+ html[data-streamnest-interface=app] #studio .widget-switcher select{width:100%;flex-basis:100%}
+ html[data-streamnest-interface=app] #studio .preview-panel{padding:10px;border-radius:24px;min-height:520px}
+ html[data-streamnest-interface=app] #studio .inspector{height:850px}
+ html[data-streamnest-interface=app] body[data-page=notifications] #notificationEditor{height:1100px;min-height:1100px}
+ html[data-streamnest-interface=app] #mainContent .notifications-bar{padding:0 0 18px;flex-wrap:wrap}
+ html[data-streamnest-interface=likes] :is(input:not([type=range]):not([type=color]):not([type=file]):not([type=checkbox]),select,textarea){font-size:16px;min-height:44px}
+ html[data-streamnest-interface=notifications] #streamnestEditor :is(input:not([type=checkbox]):not([type=color]):not([type=range]),select,textarea){font-size:16px;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){html[data-streamnest-interface] :is(button,a,input,select,summary){transition:none!important}}
+
+/* StreamNest palette: illuminated selection and two fading corner edges on work panels. */
+html[data-streamnest-interface=app] body .sidebar .nav-item.active{background:radial-gradient(ellipse at 68% 50%,rgba(96,81,155,.75),rgba(96,81,155,.18) 70%);color:var(--fl-ice);box-shadow:0 0 24px rgba(96,81,155,.52),inset 0 1px 0 rgba(203,208,245,.19);overflow:visible}
+html[data-streamnest-interface=app] body .sidebar .nav-item.active::before{content:'';display:block;position:absolute;left:auto;right:-9px;top:12px;bottom:auto;width:3px;height:22px;border-radius:4px;background:var(--fl-ice);box-shadow:0 0 8px var(--fl-ice),0 0 22px var(--fl-glow);transform:none}
+html[data-streamnest-interface=app] body .sidebar .nav-item.active svg{filter:drop-shadow(0 0 5px rgba(203,208,245,.7))}
+html[data-streamnest-interface=app] #mainContent :is(.surface,.library-sheet,.home-widget,.notifications-bar,.created-widget-card){border:1px solid transparent;background:var(--fl-panel-fill) padding-box,var(--fl-corner-border) border-box;box-shadow:var(--fl-panel-depth)}
+html[data-streamnest-interface=app] #studio :is(.preview-panel,.inspector){border:1px solid transparent!important;background:var(--fl-panel-fill) padding-box,var(--fl-corner-border) border-box!important}
+html[data-streamnest-interface=app] body[data-page=notifications] #notificationEditor{border:1px solid transparent;background:var(--fl-panel-fill) padding-box,var(--fl-corner-border) border-box}
+html[data-streamnest-interface=likes] details.g,html[data-streamnest-interface=notifications] #streamnestEditor,html[data-streamnest-interface=notifications] #streamnestEditor .f-editor-group{border:1px solid transparent;background:var(--fl-panel-fill) padding-box,var(--fl-corner-border) border-box}
+html[data-streamnest-interface=app] #mainContent .notifications-bar{background:transparent;border:0;border-bottom:1px solid var(--fl-line);box-shadow:none}
+html[data-streamnest-interface=app] #widgets .catalog-preview{position:relative;height:220px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 80%,rgba(96,81,155,.32),transparent 70%),rgba(8,8,8,.72);border:1px solid rgba(197,191,222,.12);isolation:isolate}
+html[data-streamnest-interface=app] #widgets .catalog-preview iframe{position:absolute;top:50%;left:50%;border:0;max-width:none;transform-origin:center;pointer-events:none;background:transparent;color-scheme:normal;opacity:0}
+html[data-streamnest-interface=app] #widgets .catalog-preview[data-ready=true] iframe{opacity:1}
+html[data-streamnest-interface=app] #widgets .catalog-preview-label{position:absolute;bottom:9px;left:12px;z-index:1;color:var(--fl-secondary);font-size:10px;line-height:1.4;pointer-events:none}
+html[data-streamnest-interface=app] #widgets .catalog-open-preview{position:absolute;inset:0;width:100%;height:100%;padding:0;background:transparent;border:0;border-radius:20px;z-index:2;box-shadow:none}
+html[data-streamnest-interface=app] #widgets .catalog-open-preview:hover{background:rgba(197,191,222,.025)}
+html[data-streamnest-interface=app] #widgets .catalog-open-preview:focus-visible{outline-offset:-4px}
+@media(max-width:720px){html[data-streamnest-interface=app] body .sidebar[data-menu-open=true] .nav-item.active::before{right:0}html[data-streamnest-interface=app] #widgets .catalog-preview{height:230px}}
+
+/* Approved usability refinements 0.61: palette and saved overlays unchanged. */
+html[data-streamnest-interface=app] #home :is(.live52-preview-caption,.live52-controls-head>span,.live52-control p,.live52-control-link,.live52-widget-tabs a,.live52-session-source,.live52-stats span,.live52-gauge>div>span){font-size:12px;line-height:1.5}
+html[data-streamnest-interface=app] #home .live52-work-head p{font-size:13px}
+html[data-streamnest-interface=app] :is(.message-example>span,.message-composer+.field-help,.token-buttons button,.library-sheet-head>span){font-size:12px;line-height:1.5}
+html[data-streamnest-interface=app] #home .live52-icon-link{min-width:44px;min-height:44px}
+html[data-streamnest-interface=app] #home .live52-control-link{min-height:44px}
+html[data-streamnest-interface=app] #home .live52-switch{height:44px;min-height:44px;border:0;background:transparent;overflow:visible}
+html[data-streamnest-interface=app] #home .live52-switch::before{content:'';position:absolute;inset:9px 0;border:1px solid var(--fl-line-strong);border-radius:20px;background:rgba(255,255,255,.08);pointer-events:none}
+html[data-streamnest-interface=app] #home .live52-switch::after{top:14px;pointer-events:none}
+html[data-streamnest-interface=app] #home .live52-switch[aria-checked=true]::before{background:var(--fl-accent);border-color:var(--fl-accent)}
+html[data-streamnest-interface=app] #home .live52-switch[aria-checked=true]{background:transparent}
+html[data-streamnest-interface=app] .studio-action-icon{width:16px;height:16px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html[data-streamnest-interface=app] #live52Edit{display:inline-flex;align-items:center;gap:8px}
+html[data-streamnest-interface=app] #commands .commands-layout.command-library-only{grid-template-columns:minmax(0,1fr)}
+@media(max-width:720px){html[data-streamnest-interface=app] #notificationEditor{height:1000px;min-height:1000px}}
+
+html[data-streamnest-interface=app] .catalog-detail-dialog{width:min(1000px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;padding:20px;border:1px solid var(--fl-line-strong);border-radius:24px;background:var(--fl-surface-solid);color:var(--fl-text)}
+html[data-streamnest-interface=app] .catalog-detail-dialog::backdrop{background:rgba(8,8,8,.8)}
+.catalog-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.catalog-detail-heading h2{font-size:20px;margin:0}
+.catalog-detail-heading button{min-height:44px;padding:10px 16px;border:1px solid var(--fl-line-strong);border-radius:var(--fl-radius-control);color:var(--fl-text);background:var(--fl-raised);font:500 14px var(--fl-font);cursor:pointer}
+.catalog-detail-stage{position:relative;width:100%;height:min(65dvh,700px);overflow:hidden;border-radius:16px;background:var(--fl-panel-fill)}
+.catalog-detail-stage iframe{position:absolute;border:0;max-width:none;background:transparent;pointer-events:none;color-scheme:normal}
+.catalog-detail-dialog>p{font:400 13px/1.5 var(--fl-font);color:var(--fl-secondary);margin:16px 0 0}
+html[data-streamnest-interface=app] #widgets .home-widget-actions{flex-wrap:wrap}
+html[data-streamnest-interface=app] #mainContent :is(.message-example>span,.token-buttons button,.source-pill,.asset-origin){font-size:12px;line-height:1.5}
+
+/* Four approved refinements: same tokens, original widget views untouched. */
+html[data-streamnest-interface=app] #actions .commands-layout.action-library-only{grid-template-columns:minmax(0,1fr)}
+html[data-streamnest-interface=app] #studio .inspector>.inspector-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:16px 20px!important}
+html[data-streamnest-interface=app] #studio .inspector>.inspector-heading>.eyebrow{display:none}
+html[data-streamnest-interface=app] #studio .inspector>.inspector-heading h3{grid-column:1;grid-row:1;margin:0;min-width:0;overflow-wrap:anywhere}
+html[data-streamnest-interface=app] #studio .inspector>.inspector-heading p{grid-column:1;grid-row:2;margin:0;line-height:1.5}
+html[data-streamnest-interface=app] #studio .inspector>.inspector-heading [data-create-widget]{grid-column:2;grid-row:1 / span 2;align-self:center;margin:0;min-height:44px;padding:8px 10px;white-space:nowrap}
+html[data-streamnest-interface=app] #widgets .home-heading{margin-bottom:16px}
+html[data-streamnest-interface=app] #widgets .home-section-title{margin-bottom:12px}
+html[data-streamnest-interface=app] #widgets .home-filters{margin-block:12px 16px}
+html[data-streamnest-interface=app] #mainContent #widgets .home-widget .home-widget-copy{flex:0;padding:12px 12px 10px}
+html[data-streamnest-interface=app] #mainContent #widgets .home-widget h3{margin:0 0 4px}
+html[data-streamnest-interface=app] #mainContent #widgets .home-widget .home-widget-copy p{margin:0;line-height:1.5}
+html[data-streamnest-interface=app] #mainContent #widgets .home-widget .home-widget-actions{padding:0 8px 8px;gap:8px}
+html[data-streamnest-interface=app] #home .live52-people-note{font:400 12px/1.5 var(--fl-font);color:var(--fl-secondary);margin:14px 0 0}
+html[data-streamnest-interface=app] #actions #newAction{white-space:nowrap;width:auto;min-width:140px;flex:0 0 auto}

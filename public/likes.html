@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StreamNest · Barra de Likes</title>
+
+
+
+
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+:root {
+    color-scheme: dark;
+    --naranja: #ff7a14;
+    --naranja-claro: #ffb066;
+    --slime: #b7ff3c;
+}
+
+/* ============================================================
+   CONTENEDOR Y BARRA ULTRA DELGADA
+   ============================================================ */
+#barra-wrapper {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(420px / var(--escala, 1));
+    height: 40px;
+    zoom: var(--escala, 1);
+}
+
+#barra {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 8, 18, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 122, 20, 0.4);
+    border-radius: 999px;
+    padding: 0 12px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    z-index: 5; /* Capa media para que el fantasma pase por frente y por detrás */
+}
+
+/* ---- CORAZÓN NEÓN ---- */
+.icono {
+    position: relative;
+    width: 18px; 
+    height: 18px;
+    flex-shrink: 0;
+    z-index: 6;
+    color: var(--naranja);
+    filter: drop-shadow(0 0 5px rgba(255, 122, 20, 0.8));
+    animation: latido 1.8s ease-in-out infinite;
+}
+.icono svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); filter: drop-shadow(0 0 8px rgba(255, 122, 20, 1)); }
+}
+
+.chispa { display: none; }
+
+/* ---- DATOS CENTRALES ---- */
+.centro-datos {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.cabecera {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    line-height: 1;
+}
+.tit {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.65);
+    text-transform: uppercase;
+}
+.nivel {
+    font-size: 10px; 
+    font-weight: 700; 
+    letter-spacing: 0.5px;
+    color: var(--naranja-claro);
+}
+.tit.fiesta { display: none; color: #ffe27a; font-size: 10px; }
+
+/* ---- PISTA DE LA BARRA ---- */
+.pista {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+}
+.hueco {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.relleno {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff4500 0%, var(--naranja) 60%, var(--naranja-claro) 100%);
+    box-shadow: 0 0 8px rgba(255,122,20,0.8);
+    transition: width .7s cubic-bezier(.22,.8,.3,1);
+}
+
+.porcentaje { display: none; }
+
+/* ---- NÚMEROS A LA DERECHA ---- */
+.valor {
+    position: relative;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 1px;
+}
+.valor .sep { color: rgba(255,255,255,0.3); margin: 0 1px; }
+.valor b { color: var(--slime); font-weight: 700; }
+.valor.fiesta { display: none; color: #ffe27a; font-size: 10px; }
+.oculto { display: none; }
+
+/* ============================================================
+   EL FANTASMA PERSONALIZADO (CSS puro en órbita alrededor de la barra)
+   ============================================================ */
+.ghost-orbit-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* Ocupa la barra completa para que translate(%) equivalga a los porcentajes anteriores de left/top. */
+    width: 100%;
+    height: 100%;
+    transform: translate(12px, 50%);
+    pointer-events: none;
+    z-index: 10;
+    animation: orbitaAlrededor 14s linear infinite alternate, orbitaCapa 14s linear infinite alternate;
+}
+
+.ghost-scaler {
+    position: absolute;
+    top: -99px;
+    left: -88px; /* centra el dibujo del fantasma en el punto que recorre la animación */
+    transform: scale(0.11); /* Ajuste de tamaño para la barra delgada */
+    transform-origin: center center;
+}
+
+.ghost {
+    position: relative;
+    width: 180px;
+    height: 200px;
+    animation: none;
+}
+
+.ghost .body {
+    background-color: #fff;
+    width: 181px;
+    height: 240px;
+    border-radius: 50%;
+    position: absolute;
+    top: -31px;
+    left: -10px;
+    z-index: 3;
+    transform: rotate(0.02turn);
+    box-shadow: inset -5px 5px 5px rgba(0, 0, 0, 0.2);
+}
+
+.ghost .body-2 {
+    background-color: #fff;
+    width: 185px;
+    height: 224px;
+    border-radius: 50%;
+    position: absolute;
+    top: -2px;
+    left: -47px;
+    z-index: 1;
+    transform: rotate(-0.15turn);
+}
+
+.ghost .body-knockout {
+    display: none;
+    width: 114px;
+    height: 227px;
+    border-radius: 50%;
+    position: absolute;
+    top: -120px;
+    left: -119px;
+    z-index: 6;
+    transform: rotate(-0.03turn);
+}
+
+.ghost .body-knockout-2 {
+    display: none;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: -14px;
+    z-index: 2;
+}
+
+.ghost .hand {
+    background-color: white;
+    width: 99px;
+    height: 55px;
+    border-radius: 50%;
+    position: absolute;
+    top: 87px;
+    left: -20px;
+    z-index: 6;
+    transform: rotate(0.13turn);
+    box-shadow: inset -5px 5px 5px rgba(0, 0, 0, 0.2);
+}
+
+.ghost .hand-shadow-1 {
+    background-color: white;
+    border: 0;
+    width: 99px;
+    height: 55px;
+    border-radius: 50%;
+    position: absolute;
+    top: 87px;
+    left: -20px;
+    z-index: 3;
+    transform: rotate(0.13turn);
+    box-shadow: inset -3px 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.ghost .hand-knockout {
+    background-color: white;
+    width: 57px;
+    height: 65px;
+    border-radius: 3%;
+    position: absolute;
+    top: 68px;
+    left: -16px;
+    z-index: 6;
+    transform: rotate(0.12turn);
+}
+
+.ghost .hand-2 {
+    background-color: white;
+    width: 95px;
+    height: 53px;
+    border-radius: 50%;
+    position: absolute;
+    top: 91px;
+    left: 96px;
+    z-index: 1;
+    transform: rotate(0.13turn);
+}
+
+.ghost .hand-shadow-2 {
+    background-color: white;
+    width: 55px;
+    height: 88px;
+    border-radius: 50%;
+    position: absolute;
+    top: 76px;
+    left: 108px;
+    z-index: 1;
+    transform: rotate(0.05turn);
+    box-shadow: inset -3px 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.ghost .face {
+    position: absolute;
+    z-index: 8;
+    top: 0;
+    left: 0;
+}
+
+.ghost .face .eye-left {
+    background-color: #1a162b;
+    width: 45px;
+    height: 71px;
+    border-radius: 50%;
+    position: absolute;
+    top: 8px;
+    left: 54px;
+    box-shadow: inset -4px 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+.ghost .face .eye-right {
+    background-color: #1a162b;
+    width: 33px;
+    height: 55px;
+    border-radius: 50%;
+    position: absolute;
+    top: 17px;
+    left: 105px;
+    box-shadow: inset -4px 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* El fantasma sigue una onda a lo largo de la barra: baja por delante, sube por detrás
+   (escondido), vuelve a bajar y a subir. Va y viene (alternate) con arranque y frenado suaves. */
+@keyframes orbitaAlrededor {
+    0% { transform: translate(-5.00%, calc(50% + 1.76px)); }
+    1.25% { transform: translate(-4.96%, calc(50% + 1.89px)); }
+    2.5% { transform: translate(-4.83%, calc(50% + 2.30px)); }
+    3.75% { transform: translate(-4.62%, calc(50% + 2.97px)); }
+    5% { transform: translate(-4.32%, calc(50% + 3.91px)); }
+    6.25% { transform: translate(-3.94%, calc(50% + 5.11px)); }
+    7.5% { transform: translate(-3.48%, calc(50% + 6.56px)); }
+    8.75% { transform: translate(-2.94%, calc(50% + 8.24px)); }
+    10% { transform: translate(-2.31%, calc(50% + 10.13px)); }
+    11.25% { transform: translate(-1.60%, calc(50% + 12.21px)); }
+    12.5% { transform: translate(-0.81%, calc(50% + 14.42px)); }
+    13.75% { transform: translate(0.05%, calc(50% + 16.72px)); }
+    15% { transform: translate(0.99%, calc(50% + 19.04px)); }
+    16.25% { transform: translate(2.01%, calc(50% + 21.29px)); }
+    17.5% { transform: translate(3.10%, calc(50% + 23.39px)); }
+    18.75% { transform: translate(4.27%, calc(50% + 25.22px)); }
+    20% { transform: translate(5.50%, calc(50% + 26.68px)); }
+    21.25% { transform: translate(6.81%, calc(50% + 27.65px)); }
+    22.5% { transform: translate(8.18%, calc(50% + 28.00px)); }
+    23.75% { transform: translate(9.61%, calc(50% + 27.64px)); }
+    25% { transform: translate(11.11%, calc(50% + 26.47px)); }
+    26.25% { transform: translate(12.67%, calc(50% + 24.43px)); }
+    27.5% { transform: translate(14.28%, calc(50% + 21.51px)); }
+    28.75% { transform: translate(15.95%, calc(50% + 17.72px)); }
+    30% { transform: translate(17.67%, calc(50% + 13.15px)); }
+    31.25% { transform: translate(19.44%, calc(50% + 7.91px)); }
+    32.5% { transform: translate(21.26%, calc(50% + 2.20px)); }
+    33.75% { transform: translate(23.13%, calc(50% - 3.75px)); }
+    35% { transform: translate(25.03%, calc(50% - 9.65px)); }
+    36.25% { transform: translate(26.97%, calc(50% - 15.20px)); }
+    37.5% { transform: translate(28.95%, calc(50% - 20.09px)); }
+    38.75% { transform: translate(30.96%, calc(50% - 24.00px)); }
+    40% { transform: translate(33.00%, calc(50% - 26.68px)); }
+    41.25% { transform: translate(35.07%, calc(50% - 27.93px)); }
+    42.5% { transform: translate(37.16%, calc(50% - 27.61px)); }
+    43.75% { transform: translate(39.27%, calc(50% - 25.70px)); }
+    45% { transform: translate(41.40%, calc(50% - 22.28px)); }
+    46.25% { transform: translate(43.54%, calc(50% - 17.51px)); }
+    47.5% { transform: translate(45.68%, calc(50% - 11.68px)); }
+    48.75% { transform: translate(47.84%, calc(50% - 5.12px)); }
+    50% { transform: translate(50.00%, calc(50% + 1.76px)); }
+    51.25% { transform: translate(52.16%, calc(50% + 8.53px)); }
+    52.5% { transform: translate(54.32%, calc(50% + 14.77px)); }
+    53.75% { transform: translate(56.46%, calc(50% + 20.11px)); }
+    55% { transform: translate(58.60%, calc(50% + 24.23px)); }
+    56.25% { transform: translate(60.73%, calc(50% + 26.89px)); }
+    57.5% { transform: translate(62.84%, calc(50% + 27.98px)); }
+    58.75% { transform: translate(64.93%, calc(50% + 27.46px)); }
+    60% { transform: translate(67.00%, calc(50% + 25.41px)); }
+    61.25% { transform: translate(69.04%, calc(50% + 22.00px)); }
+    62.5% { transform: translate(71.05%, calc(50% + 17.48px)); }
+    63.75% { transform: translate(73.03%, calc(50% + 12.13px)); }
+    65% { transform: translate(74.97%, calc(50% + 6.28px)); }
+    66.25% { transform: translate(76.87%, calc(50% + 0.24px)); }
+    67.5% { transform: translate(78.74%, calc(50% - 5.68px)); }
+    68.75% { transform: translate(80.56%, calc(50% - 11.21px)); }
+    70% { transform: translate(82.33%, calc(50% - 16.14px)); }
+    71.25% { transform: translate(84.05%, calc(50% - 20.30px)); }
+    72.5% { transform: translate(85.72%, calc(50% - 23.59px)); }
+    73.75% { transform: translate(87.33%, calc(50% - 25.96px)); }
+    75% { transform: translate(88.89%, calc(50% - 27.40px)); }
+    76.25% { transform: translate(90.39%, calc(50% - 27.98px)); }
+    77.5% { transform: translate(91.82%, calc(50% - 27.77px)); }
+    78.75% { transform: translate(93.19%, calc(50% - 26.87px)); }
+    80% { transform: translate(94.50%, calc(50% - 25.41px)); }
+    81.25% { transform: translate(95.73%, calc(50% - 23.50px)); }
+    82.5% { transform: translate(96.90%, calc(50% - 21.28px)); }
+    83.75% { transform: translate(97.99%, calc(50% - 18.84px)); }
+    85% { transform: translate(99.01%, calc(50% - 16.31px)); }
+    86.25% { transform: translate(99.95%, calc(50% - 13.77px)); }
+    87.5% { transform: translate(100.81%, calc(50% - 11.30px)); }
+    88.75% { transform: translate(101.60%, calc(50% - 8.95px)); }
+    90% { transform: translate(102.31%, calc(50% - 6.78px)); }
+    91.25% { transform: translate(102.94%, calc(50% - 4.82px)); }
+    92.5% { transform: translate(103.48%, calc(50% - 3.10px)); }
+    93.75% { transform: translate(103.94%, calc(50% - 1.62px)); }
+    95% { transform: translate(104.32%, calc(50% - 0.41px)); }
+    96.25% { transform: translate(104.62%, calc(50% + 0.54px)); }
+    97.5% { transform: translate(104.83%, calc(50% + 1.22px)); }
+    98.75% { transform: translate(104.96%, calc(50% + 1.62px)); }
+    100% { transform: translate(105.00%, calc(50% + 1.76px)); }
+}
+/* Delante o detrás de la barra: mismos cambios que antes, sin recalcular la posición en cada cuadro. */
+@keyframes orbitaCapa {
+    0% { z-index: 10; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
+    22.5% { z-index: 10; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
+    23.75% { z-index: 2; filter: none; }
+    41.25% { z-index: 2; filter: none; }
+    42.5% { z-index: 10; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
+    57.5% { z-index: 10; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
+    58.75% { z-index: 2; filter: none; }
+    76.25% { z-index: 2; filter: none; }
+    77.5% { z-index: 10; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
+    100% { z-index: 10; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
+}
+
+
+/* ---- CELEBRACIÓN ---- */
+#barra.celebrando {
+    border-color: rgba(183, 255, 60, 0.7);
+    box-shadow: 0 0 20px rgba(183, 255, 60, 0.3);
+}
+#barra.celebrando .tit.normal,
+#barra.celebrando .nivel,
+#barra.celebrando .valor.normal { display: none; }
+#barra.celebrando .tit.fiesta   { display: block; }
+#barra.celebrando .valor.fiesta { display: flex; }
+#barra.celebrando .pista  { animation: pistaFiesta .7s ease-in-out infinite alternate; }
+
+@keyframes pistaFiesta {
+    0% { background: rgba(255,255,255,0.08); }
+    100% { background: rgba(183,255,60,0.25); }
+}
+
+.confeti {
+    position: absolute; top: -5px;
+    width: 4px; height: 4px; border-radius: 50%;
+    opacity: 0; pointer-events: none; z-index: 8;
+}
+#barra.celebrando .confeti { animation: subir 1.8s ease-out forwards; }
+@keyframes subir {
+    0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.2); }
+}
+
+/* ============================================================
+   PANEL TEST (Solo con ?test en la URL)
+   ============================================================ */
+#panelTest {
+    position: fixed; left: 10px; bottom: 10px;
+    display: none; flex-wrap: wrap; gap: 6px;
+    max-width: 320px; padding: 10px;
+    background: rgba(10, 8, 18, 0.95);
+    border: 1px solid rgba(255, 122, 20, 0.4);
+    border-radius: 10px;
+    z-index: 999;
+}
+#panelTest.activo { display: flex; }
+#panelTest .panel-titulo { width: 100%; font-size: 11px; font-weight: 700; color: var(--naranja-claro); text-transform: uppercase; }
+#panelTest .panel-estado { width: 100%; font-size: 10px; color: #888; }
+#panelTest .panel-estado.ok { color: #b7ff3c; }
+#panelTest .panel-estado.mal { color: #ff8a80; }
+#panelTest button {
+    font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 700; color: #fff;
+    padding: 3px 8px; cursor: pointer;
+    background: rgba(255, 122, 20, 0.15); border: 1px solid rgba(255, 122, 20, 0.4); border-radius: 5px;
+}
+#panelTest button:hover { background: rgba(255, 122, 20, 0.35); }
+
+@media (prefers-reduced-motion: reduce) {
+    /* No desactivar el recorrido del fantasma: es la animación principal del widget. */
+    .icono, #barra.celebrando .pista { animation: none; }
+}
+body.no-motion *, body.no-motion *::before, body.no-motion *::after { animation: none !important; transition: none !important; }
+</style>
+<style>:root{color-scheme:normal!important}html,body{background-color:transparent}</style><link rel="stylesheet" href="/likes-fonts.css"><style>[hidden]{display:none!important}</style></head>
+
+<body>
+
+<div id="barra-wrapper">
+
+    <!-- FANTASMA ORBITAL (Avanza, da la vuelta por atrás y sale por el otro lado) -->
+    <div class="ghost-orbit-container" aria-hidden="true">
+        <div class="ghost-scaler">
+            <div class="ghost">
+                <div class="body"></div>
+                <div class="body-2"></div>
+                <div class="body-knockout"></div>
+                <div class="body-knockout-2"></div>
+                <div class="hand"></div>
+                <div class="hand-shadow-1"></div>
+                <div class="hand-knockout"></div>
+                <div class="hand-2"></div>
+                <div class="hand-shadow-2"></div>
+                <div class="face">
+                    <div class="eye-left"></div>
+                    <div class="eye-right"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ESTRUCTURA PRINCIPAL DE LA BARRA DE LIKES -->
+    <div id="barra">
+
+        <!-- Ícono de Corazón -->
+        <div class="icono" id="icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </div>
+
+        <!-- Centro: Título y Barra -->
+        <div class="centro-datos">
+            <div class="cabecera">
+                <span class="tit normal">Like Goal</span>
+                <span class="nivel" id="nivel">META 1</span>
+                <span class="tit fiesta">¡META CUMPLIDA!</span>
+            </div>
+            <div class="pista">
+                <div class="hueco">
+                    <div class="relleno" id="relleno"></div>
+                </div>
+                <div class="porcentaje" id="porcentaje">0%</div>
+            </div>
+        </div>
+
+        <!-- Números -->
+        <div class="valor normal"><span id="actual">0</span><span class="sep">/</span><span id="meta">15k</span></div>
+        <div class="valor fiesta">Sig: <b id="fiestaSig">30k</b> <span class="oculto" id="fiestaMetaTxt"><b id="fiestaMeta">15k</b></span></div>
+        <span class="oculto">Faltan <span id="faltan">15,000</span> · siguiente <span id="siguiente">30,000</span></span>
+
+        <div id="confeti"></div>
+
+    </div>
+
+</div>
+
+<!-- Panel de prueba (Solo se activa con ?test en la URL) -->
+<div id="panelTest">
+    <div class="panel-titulo">Panel de Prueba</div>
+    <div class="panel-estado" id="panelEstado">StreamNest: conectando...</div>
+    <button data-sim="100">+100</button>
+    <button data-sim="1000">+1k</button>
+    <button data-sim="5000">+5k</button>
+    <button data-sim="casi">Casi</button>
+    <button data-sim="meta">Meta</button>
+    <button data-sim="reset">Reset</button>
+</div>
+
+<div id="advancedLikesHost" hidden style="position:absolute;inset:0"></div><template id="bt"><style>
+.noanim *{animation:none!important;transition:none!important}
+*{box-sizing:border-box}
+#stage{font-family:Rajdhani,sans-serif}
+#stage{--nar:#3bd69b;--nar2:#e63946;--ini:#0a865d;--meta:#75e0a1;--fondo:#051d19;--op:.92;--txt:#fff;--pista:#ffffff22;--borde:#8fe5b8;--hc:#e63946;--radio:999px;--gr:4px;--fs:12px;--cz:18px;--largo:420px;--alto:40px;--zoom:1}
+#w{position:absolute;left:50%;top:20px;width:var(--largo);height:var(--alto);transform:translateX(-50%) scale(var(--zoom));transform-origin:top center;isolation:isolate}
+#barra{position:absolute;inset:0;z-index:5;display:flex;align-items:center;gap:8px;padding:0 12px 0 10px;border:1px solid var(--borde);border-radius:var(--radio);background:color-mix(in srgb,var(--fondo) calc(var(--op)*100%),transparent);backdrop-filter:blur(12px);box-shadow:0 6px 20px #0009,inset 0 1px #ffffff26}
+#w[data-d=plano] #barra{box-shadow:none;backdrop-filter:none}
+#w[data-d=neon] #barra{box-shadow:0 0 16px var(--nar),inset 0 0 8px var(--nar)}
+#w[data-d=tarjeta] #barra{border-width:2px}
+#fondo{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:3}
+.icono{position:relative;width:var(--cz);height:var(--cz);flex:none;z-index:6;color:var(--hc);filter:drop-shadow(0 0 5px var(--hc));animation:lat 1.8s ease-in-out infinite}
+.icono svg.h{width:100%;height:100%;fill:currentColor;display:block}
+.icono.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes lat{50%{transform:scale(1.12)}}@keyframes pop{40%{transform:scale(1.4)}}
+.centro{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cab{display:flex;justify-content:space-between;align-items:center;line-height:1;font-size:calc(var(--fs)*.83);font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+.tit{color:var(--txt);opacity:.8}.nivel{color:var(--nar)}
+.pista{position:relative;width:100%;height:var(--gr);border-radius:999px;background:var(--pista)}
+.hueco{position:absolute;inset:0;border-radius:999px;overflow:hidden}
+#relleno{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,var(--ini),var(--nar) 60%,var(--nar2));box-shadow:0 0 8px var(--nar);transition:width .7s cubic-bezier(.22,.8,.3,1)}
+#punta{position:absolute;top:50%;left:0;width:0;height:0;z-index:4;transition:left .7s cubic-bezier(.22,.8,.3,1)}
+.valor{display:flex;align-items:center;gap:2px;white-space:nowrap;color:var(--txt);font-size:var(--fs);font-weight:700}
+.sep{opacity:.35}.fiesta{display:none;color:var(--meta)}
+#barra.cel{border-color:var(--meta);box-shadow:0 0 20px var(--meta)}
+#barra.cel .normal{display:none}#barra.cel .tit.fiesta,#barra.cel .valor.fiesta{display:flex;opacity:1}
+#barra.cel .pista{animation:pf .7s ease-in-out infinite alternate}
+@keyframes pf{to{background:color-mix(in srgb,var(--meta) 30%,transparent)}}
+#confeti{position:absolute;inset:0;pointer-events:none}
+.cf{position:absolute;top:-5px;width:4px;height:4px;border-radius:50%;pointer-events:none;animation:vo 1.8s ease-out forwards}
+@keyframes vo{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+
+/* ===== ADORNOS ===== */
+.og{position:absolute;top:50%;left:12px;width:0;height:0;pointer-events:none}
+.cp{font-size:19px;color:#f0fcff;text-shadow:0 0 6px #7ac9ef;transform:translate(-50%,-50%)}
+.gs{position:absolute;top:-99px;left:-88px;transform:scale(.11)}
+.gh{position:relative;width:180px;height:200px}.gh i{position:absolute;background:#fff;border-radius:50%}
+.g1{width:181px;height:240px;top:-31px;left:-10px;z-index:3;transform:rotate(.02turn);box-shadow:inset -5px 5px 5px #0003}
+.g2{width:185px;height:224px;top:-2px;left:-47px;z-index:1;transform:rotate(-.15turn)}
+.g3{width:99px;height:55px;top:87px;left:-20px;z-index:6;transform:rotate(.13turn);box-shadow:inset -5px 5px 5px #0003}
+.g4{width:99px;height:55px;top:87px;left:-20px;z-index:3;transform:rotate(.13turn);box-shadow:inset -3px 2px 4px #0002}
+.g5{width:57px;height:65px;border-radius:3%!important;top:68px;left:-16px;z-index:6;transform:rotate(.12turn)}
+.g6{width:95px;height:53px;top:91px;left:96px;z-index:1;transform:rotate(.13turn)}
+.g7{width:55px;height:88px;top:76px;left:108px;z-index:1;transform:rotate(.05turn);box-shadow:inset -3px 2px 4px #0002}
+.gh .ge{background:#1a162b;box-shadow:inset -4px 2px 3px #0008;z-index:8}
+.e1{width:45px;height:71px;top:8px;left:54px}.e2{width:33px;height:55px;top:17px;left:105px}
+.luces{position:absolute;left:25px;right:25px;top:-9px;height:18px;z-index:6;pointer-events:none}
+.luces svg{position:absolute;inset:0;width:100%;height:18px;overflow:visible;filter:drop-shadow(0 1px 1px #0008)}
+.luces path{fill:none;stroke:#577e68;stroke-width:1.1;stroke-linecap:round}
+.luces i{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1px + 3px);width:6px;height:9px;margin-left:-3px;transform-origin:50% -3px;transform:rotate(var(--rot));border-radius:48% 48% 55% 55%;background:radial-gradient(circle at 35% 26%,#fff 0 9%,var(--bu) 32%,var(--bd) 100%);border:1px solid #fff6;box-shadow:0 0 5px var(--gl),0 0 10px var(--gl);animation:tw var(--sp) ease-in-out infinite;animation-delay:var(--dl)}
+.luces i::before{content:"";position:absolute;left:1px;top:-3px;width:3px;height:3px;border-radius:1px;background:linear-gradient(#d5c5a1,#786f5c)}
+.c0{--bu:#f1b5a2;--bd:#ae3c49;--gl:#f36d6280}.c1{--bu:#b1f0d4;--bd:#288a65;--gl:#60f1af85}.c2{--bu:#fff0b3;--bd:#b58b41;--gl:#ffdc8580}.c3{--bu:#b9e5f9;--bd:#5b9ebf;--gl:#86d6ff80}
+@keyframes tw{0%,100%{opacity:.62;filter:brightness(.83)}48%{opacity:1;filter:brightness(1.28)}}
+#w.cel .luces i{animation-duration:.7s}
+.bast{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff57 0 3px,transparent 3px 6px,color-mix(in srgb,var(--bc) 45%,transparent) 6px 9px,transparent 9px 12px);background-size:17px 17px;animation:bs 2.2s linear infinite}
+@keyframes bs{to{background-position:17px 0}}
+.nv{position:absolute;top:-4px;border-radius:50%;background:#fff;opacity:0;animation:cae var(--d) linear infinite;animation-delay:var(--wd)}
+@keyframes cae{0%{transform:translate(0,0);opacity:0}15%,85%{opacity:var(--o)}100%{transform:translate(var(--dx),46px);opacity:0}}
+.gor{position:absolute;top:-7px;left:-5px;width:13px;height:11px;transform:rotate(-18deg);filter:drop-shadow(0 1px 1px #0009)}
+.ds{position:absolute;left:-7px;top:-8px;width:14px;height:14px;line-height:14px;text-align:center;font-size:13px;color:#fffbe0;text-shadow:0 0 5px #fff,0 0 10px #ffdc85;animation:dd 2.4s ease-in-out infinite}
+@keyframes dd{0%,100%{transform:scale(.7);opacity:.7}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+
+.pj{font-size:22px;line-height:1}.pj svg{position:absolute;left:-.5em;top:-.5em;width:1em;height:1em;display:block}
+.bat{position:absolute;top:-16px;width:15px;height:15px;z-index:7;pointer-events:none}.bat svg{width:100%;height:100%;display:block;animation:fl .35s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scaleY(.55)}}
+.web{position:absolute;top:-4px;left:2px;width:34px;height:34px;opacity:.9}.web.r{left:auto;right:2px;transform:scaleX(-1)}
+.dr{position:absolute;top:100%;width:5px;height:7px;margin-top:-1px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--meta);box-shadow:0 0 6px var(--meta);opacity:0;z-index:4;animation:gt var(--d) ease-in infinite;animation-delay:var(--wd)}
+@keyframes gt{0%{transform:scaleY(.2);opacity:0}15%{transform:scaleY(1);opacity:.9}100%{transform:translateY(22px);opacity:0}}
+.em{position:absolute;bottom:-4px;border-radius:50%;background:var(--nar2);box-shadow:0 0 4px var(--nar);opacity:0;animation:su var(--d) linear infinite;animation-delay:var(--wd)}
+@keyframes su{0%{transform:translate(0,0);opacity:0}20%,80%{opacity:var(--o)}100%{transform:translate(var(--dx),-46px);opacity:0}}
+.st{position:absolute;color:#fff8d0;font-size:8px;text-shadow:0 0 4px #fff;animation:dd var(--d) ease-in-out infinite;animation-delay:var(--wd)}
+.aura{position:absolute;inset:0;z-index:4;border-radius:var(--radio);pointer-events:none;animation:au 2.4s ease-in-out infinite}
+@keyframes au{0%,100%{box-shadow:0 0 6px var(--nar)}50%{box-shadow:0 0 18px var(--nar),0 0 4px var(--nar2)}}
+
+/* ===== EDITOR ===== */
+#fe{position:fixed;right:12px;bottom:12px;width:350px;max-width:calc(100vw - 24px);max-height:78vh;overflow:auto;padding:14px;background:#151823;color:#fff;border:1px solid #41465e;border-radius:14px;z-index:2000;font:13px system-ui;box-shadow:0 8px 40px #0008}
+#fe[hidden],#fb[hidden]{display:none!important}
+#fe h1{font-size:16px;margin:0 0 6px}#fe h2{font-size:13px;margin:14px 0 6px;color:#9fe8c4}
+#fe .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#fe label{display:flex;flex-direction:column;gap:4px;font-size:11px}
+#fe .ad{border:1px solid #333a52;border-radius:8px;padding:8px;margin-bottom:6px}
+#fe .ad>label{flex-direction:row;align-items:center;gap:8px;font-size:13px;font-weight:600}
+#fe .ad .g{margin-top:6px}
+#fe input,#fe select,#fe button,#fb{font:inherit;color:#fff;background:#252a3d;border:1px solid #505770;border-radius:6px;padding:5px;width:100%}
+#fe input[type=color]{height:30px;padding:2px}#fe input[type=checkbox]{width:auto}
+#fe .ac{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#fe .ac button{width:auto;cursor:pointer}
+#fst{font-size:11px;color:#ff8a80;margin-bottom:6px}#fst.ok{color:#b7ff3c}
+#fav{display:block;margin-top:8px;font-size:12px;color:#b7ff3c}
+#fb{position:fixed;right:12px;bottom:12px;width:auto;z-index:2001;cursor:pointer}
+.papel{position:absolute;left:6px;right:6px;top:-31px;height:20px;z-index:7;pointer-events:none}.papel .cu{position:absolute;inset:0;width:100%;height:20px;overflow:visible}
+.fl{position:absolute;width:26px;height:24px;margin-left:-13px;transform-origin:50% 0;color:var(--c);animation:sw 3.6s ease-in-out infinite alternate;animation-delay:var(--d)}.fl svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px #0007)}.papel.q .fl{animation:none}
+@keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.fw{position:absolute;pointer-events:none;transform:rotate(var(--r));animation:fs 4.2s ease-in-out infinite alternate;animation-delay:var(--d)}.fw svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 2px #0008)}.fw.q{animation:none}
+@keyframes fs{from{transform:rotate(calc(var(--r) - 4deg))}to{transform:rotate(calc(var(--r) + 4deg))}}
+.vela{position:absolute;top:calc(100% - 6px);width:16px;height:32px;margin-left:-8px;z-index:3;pointer-events:none}.vela svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px #ffb347aa)}
+.vela .fa{transform-origin:50% 90%;animation:fk .9s ease-in-out infinite alternate;animation-delay:var(--d)}.vela.q .fa{animation:none}
+@keyframes fk{0%{transform:scale(1,1) skewX(-2deg)}50%{transform:scale(.94,1.1) skewX(2deg)}100%{transform:scale(1.05,.96) skewX(-1deg)}}
+</style><div id="stage"><div id="w">
+<div id="barra">
+<div id="fondo"></div>
+<div class="icono" id="icono"><svg class="h" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+<div class="centro"><div class="cab"><span class="tit normal" id="tit">Like Goal</span><span class="nivel normal" id="nivel">M1</span><span class="tit fiesta" id="titf">¡META CUMPLIDA!</span></div>
+<div class="pista"><div class="hueco"><div id="relleno"></div></div><div id="punta"></div></div></div>
+<div class="valor normal"><span id="actual">0</span><span class="sep">/</span><span id="meta">15k</span></div>
+<div class="valor fiesta">Sig: <b id="sig">30k</b></div>
+<div id="confeti"></div>
+</div></div></div></template><script src="/likes-complete-renderer.js"></script><script type="module" src="/likes-complete-client.js"></script><script src="/client.js"></script>
+<script src="/likes-appearance.js"></script><script src="/likes.js"></script>
+
+</body>
+</html>
+

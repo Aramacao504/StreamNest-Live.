@@ -1,0 +1,153 @@
+/* Mesa StreamNest: a working monitor, preparation shelf and live controls.
+   App chrome follows theme tokens; the emission monitor stays dark in both themes.
+   Loaded after legacy Home styles. No animation loops, blur or external assets. */
+html[data-streamnest-interface=app] #home .desk-home{display:grid;gap:20px;min-width:0;color:var(--fl-text);font-family:var(--fl-font)}
+html[data-streamnest-interface=app] #home .desk-home-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0}
+html[data-streamnest-interface=app] #home .desk-home-heading h1{margin:0;font:600 36px/1.05 StreamNestRajdhani,Rajdhani,var(--fl-font);letter-spacing:.01em;color:var(--fl-text)}
+html[data-streamnest-interface=app] #home .desk-home-heading p{margin:7px 0 0;font-size:14px;line-height:1.5;color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #home .desk-home-heading>a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 12px;border:1px solid var(--fl-line);border-radius:8px;text-decoration:none;color:var(--fl-text);font-size:13px;white-space:nowrap}
+html[data-streamnest-interface=app] #home .desk-workbench{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start;min-width:0}
+html[data-streamnest-interface=app] #home :is(.desk-monitor,.desk-preparation,.desk-controls,.desk-activity,.desk-goal){min-width:0;box-sizing:border-box;border:1px solid var(--fl-line);border-radius:12px;background:var(--fl-surface-solid);box-shadow:none}
+
+/* Monitor: same saved renderer, isolated from the page's light/dark surface. */
+html[data-streamnest-interface=app] #home .desk-monitor{padding:0;overflow:hidden}
+html[data-streamnest-interface=app] #home .desk-monitor-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:14px 16px;border-bottom:1px solid var(--fl-line)}
+html[data-streamnest-interface=app] #home .desk-monitor-head>div{grid-column:1;grid-row:1;min-width:0}
+html[data-streamnest-interface=app] #home .desk-monitor-head h2{margin:0;font:600 23px/1.1 StreamNestRajdhani,Rajdhani,var(--fl-font);color:var(--fl-text)}
+html[data-streamnest-interface=app] #home #deskMonitorSource{display:block;min-width:0;margin-top:4px;font-size:12px;line-height:1.4;color:var(--fl-secondary);overflow-wrap:anywhere}
+html[data-streamnest-interface=app] #home #live52Edit{grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 14px;font-size:13px;white-space:nowrap}
+html[data-streamnest-interface=app] #home :is(#live52Edit,.desk-home-heading>a) svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-streamnest-interface=app] #home .desk-monitor-stage{position:relative;height:280px;overflow:hidden;border:0;border-radius:0;background-color:#080808;background-image:linear-gradient(rgba(197,191,222,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(197,191,222,.035) 1px,transparent 1px);background-size:32px 32px}
+html[data-streamnest-interface=app] #home .desk-monitor-stage iframe{position:absolute;left:50%;top:50%;border:0;max-width:none;background:transparent;pointer-events:none;color-scheme:normal;transform-origin:center}
+html[data-streamnest-interface=app] #home .desk-monitor-stage .live52-preview-caption{position:absolute;left:16px;bottom:12px;z-index:1;margin:0;font:400 12px/1.5 var(--fl-font);color:#c5bfde;pointer-events:none}
+html[data-streamnest-interface=app] #home .desk-widget-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;margin:0;border-top:1px solid var(--fl-line);border-bottom:0}
+html[data-streamnest-interface=app] #home .desk-widget-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;margin:0;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--fl-secondary);font:500 13px/1.3 var(--fl-font)}
+html[data-streamnest-interface=app] #home .desk-widget-tabs button[aria-pressed=true]{background:var(--fl-selected);border-color:var(--fl-line-strong);color:var(--fl-text)}
+html[data-streamnest-interface=app] #home .desk-widget-tabs svg{width:16px;height:16px;flex:none;color:currentColor}
+html[data-streamnest-interface=app] #home .desk-widget-tabs a{display:inline-flex;align-items:center;gap:7px;min-height:40px;margin-left:auto;padding:6px 8px;text-decoration:none;color:var(--fl-secondary);font-size:13px}
+
+/* Preparation shelf: real statuses and existing configuration routes. */
+html[data-streamnest-interface=app] #home .desk-preparation{padding:18px}
+html[data-streamnest-interface=app] #home .desk-preparation-head h2{margin:0;font:600 23px/1.15 StreamNestRajdhani,Rajdhani,var(--fl-font)}
+html[data-streamnest-interface=app] #home .desk-preparation-head p{margin:7px 0 16px;font-size:13px;line-height:1.5;color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #home .desk-source{display:block;margin:0;padding:0;border:0;border-radius:0;background:transparent}
+html[data-streamnest-interface=app] #home .desk-source h2{margin:0 0 7px;font:600 17px/1.25 StreamNestRajdhani,Rajdhani,var(--fl-font)}
+html[data-streamnest-interface=app] #home .desk-source p{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--fl-secondary);overflow-wrap:anywhere}
+html[data-streamnest-interface=app] #home .desk-source a{display:inline-flex;align-items:center;min-height:40px;padding:7px 10px;border:1px solid var(--fl-line);border-radius:8px;text-decoration:none;font-size:12px;color:var(--fl-text)}
+html[data-streamnest-interface=app] #home .desk-preparation-details{margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--fl-line)}
+html[data-streamnest-interface=app] #home .desk-preparation-details>summary{padding:8px 0;font:500 13px/1.5 var(--fl-font);color:var(--fl-text);cursor:pointer}
+html[data-streamnest-interface=app] #home .desk-preparation-details>:not(summary){margin-top:12px;padding:0;border:0;background:transparent}
+html[data-streamnest-interface=app] #home .desk-preparation-details .prepare-list{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+html[data-streamnest-interface=app] #home .desk-preparation-details .prepare-list li{padding:0;border:0;background:transparent}
+html[data-streamnest-interface=app] #home .desk-preparation-details .prepare-list li::before{display:none}
+html[data-streamnest-interface=app] #home .desk-preparation-details h3{margin:0 0 5px;font:600 17px/1.25 StreamNestRajdhani,Rajdhani,var(--fl-font)}
+html[data-streamnest-interface=app] #home .desk-preparation-details :is(p,a){font-size:13px;line-height:1.55}
+html[data-streamnest-interface=app] #home .desk-shortcuts{margin-top:16px;padding-top:14px;border-top:1px solid var(--fl-line)}
+html[data-streamnest-interface=app] #home .desk-shortcuts .home-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+html[data-streamnest-interface=app] #home .desk-shortcuts h2{margin:0;font:600 18px/1.25 StreamNestRajdhani,Rajdhani,var(--fl-font)}
+html[data-streamnest-interface=app] #home .desk-shortcuts .home-section-title>a{display:inline-flex;align-items:center;min-height:32px;color:var(--fl-secondary);font-size:12px;text-decoration:none}
+html[data-streamnest-interface=app] #home .desk-shortcuts .live-shortcut-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html[data-streamnest-interface=app] #home .desk-shortcuts .live-shortcut-links :is(a,button){display:flex;align-items:center;min-height:40px;min-width:0;padding:8px 10px;margin:0;text-align:left;text-decoration:none;white-space:normal;border:1px solid var(--fl-line);border-radius:8px;background:var(--fl-input);color:var(--fl-text);font:400 12px/1.4 var(--fl-font);overflow-wrap:anywhere}
+
+/* One control strip, three explicit states. */
+html[data-streamnest-interface=app] #home .desk-controls{padding:16px 18px}
+html[data-streamnest-interface=app] #home .desk-controls-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+html[data-streamnest-interface=app] #home .desk-controls-heading h2{margin:0;font:600 23px/1.15 StreamNestRajdhani,Rajdhani,var(--fl-font)}
+html[data-streamnest-interface=app] #home .desk-controls-heading>span{font-size:12px;color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #home .desk-control-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+html[data-streamnest-interface=app] #home .desk-control{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;grid-template-rows:auto auto;align-items:center;gap:3px 10px;min-width:0;min-height:78px;padding:8px 16px;margin:0;border:0;border-right:1px solid var(--fl-line);border-radius:0;background:transparent;box-shadow:none}
+html[data-streamnest-interface=app] #home .desk-control:first-child{padding-left:0}
+html[data-streamnest-interface=app] #home .desk-control:last-child{padding-right:0;border-right:0}
+html[data-streamnest-interface=app] #home .desk-control-icon{grid-column:1;grid-row:1;display:grid;place-items:center;width:28px;height:28px;color:var(--fl-accent)}
+html[data-streamnest-interface=app] #home .desk-control-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html[data-streamnest-interface=app] #home .desk-control>div{grid-column:2;grid-row:1;min-width:0}
+html[data-streamnest-interface=app] #home .desk-control h3{margin:0 0 4px;font:600 19px/1.15 StreamNestRajdhani,Rajdhani,var(--fl-font);color:var(--fl-text)}
+html[data-streamnest-interface=app] #home .desk-control p{margin:0;font:400 12px/1.45 var(--fl-font);color:var(--fl-secondary);overflow-wrap:anywhere}
+html[data-streamnest-interface=app] #home .desk-control .live-detail{display:none}
+html[data-streamnest-interface=app] #home .desk-control-link{grid-column:2;grid-row:2;display:inline-flex;align-items:center;min-height:32px;padding:3px 0;color:var(--fl-secondary);text-decoration:none;font-size:12px;line-height:1.4}
+html[data-streamnest-interface=app] #home .desk-control .live52-switch{grid-column:3;grid-row:1 / span 2;position:relative;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;margin:0;border:0;border-radius:0;background:transparent;overflow:visible;font-size:0;color:transparent}
+html[data-streamnest-interface=app] #home .desk-control .live52-switch::before{content:'';position:absolute;inset:9px 0;border:1px solid var(--fl-line-strong);border-radius:20px;background:var(--fl-raised);pointer-events:none}
+html[data-streamnest-interface=app] #home .desk-control .live52-switch::after{content:'';position:absolute;left:4px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--fl-muted);pointer-events:none}
+html[data-streamnest-interface=app] #home .desk-control .live52-switch[aria-checked=true]{background:transparent}
+html[data-streamnest-interface=app] #home .desk-control .live52-switch[aria-checked=true]::before{border-color:var(--fl-accent);background:var(--fl-accent)}
+html[data-streamnest-interface=app] #home .desk-control .live52-switch[aria-checked=true]::after{transform:translateX(18px);background:var(--fl-accent-ink)}
+html[data-streamnest-interface=app] #home #homeControlFeedback{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #home #homeControlFeedback:empty{display:none}
+
+/* Actual recent activity and a compact, real goal. */
+html[data-streamnest-interface=app] #home .desk-lower{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start;min-width:0}
+html[data-streamnest-interface=app] #home .desk-activity{padding:18px}
+html[data-streamnest-interface=app] #home .desk-activity .home-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+html[data-streamnest-interface=app] #home .desk-activity h2{margin:0;font:600 23px/1.15 StreamNestRajdhani,Rajdhani,var(--fl-font)}
+html[data-streamnest-interface=app] #home .desk-activity .home-section-title label{display:flex;align-items:center;gap:8px;min-width:0;margin:0;font:400 12px/1.5 var(--fl-font);color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #home .desk-activity select{min-height:36px;width:auto;max-width:180px;margin:0;padding:7px 9px;font-size:13px}
+html[data-streamnest-interface=app] #home .desk-activity>p{margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #home #homeActivity{max-height:286px;overflow:auto;list-style:none;margin:0 0 12px;padding:0;scrollbar-width:thin}
+html[data-streamnest-interface=app] #home #homeActivity li{display:grid;grid-template-columns:minmax(110px,.42fr) minmax(0,1fr);gap:14px;margin:0;padding:12px 0;border:0;border-bottom:1px solid var(--fl-line);background:transparent;line-height:1.5;overflow-wrap:anywhere}
+html[data-streamnest-interface=app] #home #homeActivity li:last-child{border-bottom:0}
+html[data-streamnest-interface=app] #home #homeActivity strong{font:500 13px/1.5 var(--fl-font);color:var(--fl-text)}
+html[data-streamnest-interface=app] #home #homeActivity span{font:400 13px/1.5 var(--fl-font);color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #home .desk-activity>a{display:inline-flex;align-items:center;min-height:36px;color:var(--fl-secondary);font-size:13px;text-decoration:none}
+html[data-streamnest-interface=app] #home .desk-goal{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:center;gap:10px 14px;padding:18px}
+html[data-streamnest-interface=app] #home .desk-goal-head{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
+html[data-streamnest-interface=app] #home .desk-goal-head h2{margin:0;font:600 23px/1.15 StreamNestRajdhani,Rajdhani,var(--fl-font)}
+html[data-streamnest-interface=app] #home #live52GoalEdit{display:grid;place-items:center;min-width:44px;min-height:44px;padding:8px;border:1px solid var(--fl-line);border-radius:8px;background:transparent;color:var(--fl-text)}
+html[data-streamnest-interface=app] #home #live52GoalEdit svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-streamnest-interface=app] #home .desk-gauge{grid-column:1;grid-row:2 / span 3;position:relative;width:140px;height:140px;max-width:none;margin:0;background:none}
+html[data-streamnest-interface=app] #home .desk-gauge>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;overflow:visible}
+html[data-streamnest-interface=app] #home .desk-gauge .live52-gauge-track{stroke:var(--fl-line);stroke-width:7}
+html[data-streamnest-interface=app] #home .desk-gauge .live52-gauge-fill{stroke:var(--fl-accent);stroke-width:7;stroke-linecap:round;stroke-dasharray:452.39;stroke-dashoffset:452.39}
+html[data-streamnest-interface=app] #home .desk-gauge>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+html[data-streamnest-interface=app] #home .desk-gauge strong{font:600 44px/1 StreamNestRajdhani,Rajdhani,var(--fl-font);letter-spacing:0;color:var(--fl-text);font-variant-numeric:tabular-nums}
+html[data-streamnest-interface=app] #home .desk-gauge strong span{margin-left:2px;font-size:18px;color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #home .desk-gauge>div>span{font:400 12px/1.3 var(--fl-font);color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #home .desk-remaining{grid-column:2;grid-row:2;margin:0;text-align:left;font:400 13px/1.5 var(--fl-font);color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #home .desk-session-source{grid-column:2;grid-row:3;display:flex;align-items:center;gap:8px;margin:0}
+html[data-streamnest-interface=app] #home .desk-session-source .source-pill{padding:4px 8px;font-size:12px;line-height:1.4}
+html[data-streamnest-interface=app] #home .desk-stats{grid-column:2;grid-row:4;display:flex;flex-direction:column;gap:0;margin:0;min-width:0}
+html[data-streamnest-interface=app] #home .desk-stats article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:0;padding:7px 0;border:0;border-bottom:1px solid var(--fl-line);border-radius:0;background:transparent;min-width:0}
+html[data-streamnest-interface=app] #home .desk-stats article:last-child{border-bottom:0}
+html[data-streamnest-interface=app] #home .desk-stats span{font:400 12px/1.4 var(--fl-font);color:var(--fl-secondary)}
+html[data-streamnest-interface=app] #home .desk-stats strong{font:600 23px/1.1 StreamNestRajdhani,Rajdhani,var(--fl-font);color:var(--fl-text);font-variant-numeric:tabular-nums}
+html[data-streamnest-interface=app] #home .desk-people-note{grid-column:1 / -1;margin:2px 0 0;font:400 12px/1.5 var(--fl-font);color:var(--fl-secondary)}
+
+@media(max-width:1050px){
+ html[data-streamnest-interface=app] #home .desk-workbench{grid-template-columns:minmax(0,1fr)}
+ html[data-streamnest-interface=app] #home .desk-preparation{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+ html[data-streamnest-interface=app] #home .desk-preparation-head{grid-column:1 / -1}
+ html[data-streamnest-interface=app] #home .desk-source{grid-column:1;grid-row:2}
+ html[data-streamnest-interface=app] #home .desk-preparation-details{grid-column:1;grid-row:3}
+ html[data-streamnest-interface=app] #home .desk-shortcuts{grid-column:2;grid-row:2 / span 2;margin:0;padding:0;border:0}
+ html[data-streamnest-interface=app] #home .desk-control{padding-inline:10px}
+}
+@media(max-width:760px){
+ html[data-streamnest-interface=app] #home .desk-home{gap:16px}
+ html[data-streamnest-interface=app] #home .desk-home-heading{align-items:flex-start;flex-wrap:wrap;gap:12px}
+ html[data-streamnest-interface=app] #home .desk-home-heading h1{font-size:32px}
+ html[data-streamnest-interface=app] #home .desk-home-heading>a{min-height:44px}
+ html[data-streamnest-interface=app] #home .desk-workbench,html[data-streamnest-interface=app] #home .desk-lower{grid-template-columns:minmax(0,1fr);gap:16px}
+ html[data-streamnest-interface=app] #home .desk-preparation{display:block;padding:16px}
+ html[data-streamnest-interface=app] #home .desk-shortcuts{margin-top:16px;padding-top:14px;border-top:1px solid var(--fl-line)}
+ html[data-streamnest-interface=app] #home .desk-monitor-head{padding:12px}
+ html[data-streamnest-interface=app] #home .desk-monitor-head h2{font-size:21px}
+ html[data-streamnest-interface=app] #home .desk-monitor-stage{height:250px}
+ html[data-streamnest-interface=app] #home .desk-widget-tabs{padding:8px;gap:4px}
+ html[data-streamnest-interface=app] #home .desk-widget-tabs button{min-height:44px;font-size:12px;padding:8px}
+ html[data-streamnest-interface=app] #home .desk-widget-tabs a{min-height:44px;margin-left:0;font-size:12px}
+ html[data-streamnest-interface=app] #home .desk-controls{padding:16px}
+ html[data-streamnest-interface=app] #home .desk-control-grid{grid-template-columns:minmax(0,1fr)}
+ html[data-streamnest-interface=app] #home .desk-control{grid-template-columns:28px minmax(0,1fr) 44px;padding:12px 0;border-right:0;border-bottom:1px solid var(--fl-line)}
+ html[data-streamnest-interface=app] #home .desk-control:last-child{border-bottom:0}
+ html[data-streamnest-interface=app] #home .desk-control-link{min-height:40px}
+ html[data-streamnest-interface=app] #home .desk-activity{padding:16px}
+ html[data-streamnest-interface=app] #home .desk-activity select{font-size:14px;min-height:44px}
+ html[data-streamnest-interface=app] #home #homeActivity li{grid-template-columns:minmax(0,1fr);gap:4px}
+ html[data-streamnest-interface=app] #home .desk-shortcuts .live-shortcut-links :is(a,button){min-height:44px}
+ html[data-streamnest-interface=app] #home .desk-goal{padding:16px}
+}
+@media(max-width:440px){
+ html[data-streamnest-interface=app] #home .desk-goal{grid-template-columns:112px minmax(0,1fr);gap:10px 12px}
+ html[data-streamnest-interface=app] #home .desk-gauge{width:112px;height:112px}
+ html[data-streamnest-interface=app] #home .desk-gauge strong{font-size:40px}
+ html[data-streamnest-interface=app] #home .desk-stats strong{font-size:21px}
+}

@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=500, initial-scale=1.0"
+>
+
+<title>StreamNest · Spin</title>
+
+
+
+
+
+
+
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+
+html,
+body{
+
+    margin:0;
+    padding:0;
+
+    width:500px;
+    height:500px;
+
+    overflow:hidden;
+
+    background:transparent;
+}
+
+
+body{
+
+    font-family:'Rajdhani',sans-serif;
+
+    color:#fff;
+}
+
+
+#widget{
+
+    position:relative;
+
+    width:500px;
+    height:500px;
+
+    opacity:0;
+
+    transform:scale(.92);
+
+    transition:
+        opacity .35s ease,
+        transform .35s ease;
+
+    pointer-events:none;
+}
+
+
+#widget.show{
+
+    opacity:1;
+
+    transform:scale(1);
+}
+
+
+/* ======================================================
+   TÍTULO
+   ====================================================== */
+
+.title{
+
+    position:absolute;
+
+    top:8px;
+
+    left:0;
+
+    width:100%;
+
+    text-align:center;
+
+    font-family:'Teko',sans-serif;
+
+    font-size:30px;
+
+    font-weight:700;
+
+    letter-spacing:3px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #FFF6C8 10%,
+            #FFD65A 55%,
+            #D99A1E 100%
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+
+    filter:
+        drop-shadow(0 2px 3px rgba(0,0,0,.45))
+        drop-shadow(0 0 10px rgba(255,190,60,.45));
+
+    z-index:30;
+}
+
+
+.subtitle{
+
+    position:absolute;
+
+    top:6px;
+
+    left:0;
+
+    width:100%;
+
+    padding-left:8px;
+
+    text-align:center;
+
+    font-family:'Teko',sans-serif;
+
+    font-size:44px;
+
+    line-height:1.1;
+
+    font-weight:700;
+
+    letter-spacing:8px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #FFF6C8 10%,
+            #FFD65A 55%,
+            #D99A1E 100%
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+
+    filter:
+        drop-shadow(0 2px 3px rgba(0,0,0,.45))
+        drop-shadow(0 0 12px rgba(255,190,60,.5));
+
+    z-index:30;
+}
+
+
+/* ======================================================
+   RUEDA
+   ====================================================== */
+
+#wheelWrap{
+
+    position:absolute;
+
+    left:50%;
+    top:54%;
+
+    width:380px;
+    height:380px;
+
+    transform:
+        translate(-50%,-50%);
+}
+
+
+/* ======================================================
+   PUNTERO DORADO
+   ====================================================== */
+
+.pointer{
+
+    position:absolute;
+
+    left:50%;
+    top:-16px;
+
+    width:40px;
+    height:56px;
+
+    margin-left:-20px;
+
+    z-index:40;
+
+    filter:
+        drop-shadow(0 4px 5px rgba(0,0,0,.55))
+        drop-shadow(0 0 8px rgba(255,200,70,.55));
+}
+
+
+.pointer .shape{
+
+    width:100%;
+    height:100%;
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            100% 38%,
+            50% 100%,
+            0 38%
+        );
+
+    background:
+
+        linear-gradient(
+            100deg,
+            #FFF6C8 0%,
+            #F2C94C 30%,
+            #C98A12 62%,
+            #8A5A08 100%
+        );
+}
+
+
+.pointer .gem{
+
+    position:absolute;
+
+    left:50%;
+    top:7px;
+
+    width:14px;
+    height:14px;
+
+    margin-left:-7px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 30%,
+            #FFD0D8,
+            #E02F55 55%,
+            #7A1028 100%
+        );
+
+    box-shadow:
+        0 0 0 2px #C98A12,
+        0 0 8px rgba(224,47,85,.8);
+}
+
+
+/* ======================================================
+   MARCO DORADO CON FOCOS
+   ====================================================== */
+
+.wheelOuter{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    padding:18px;
+
+    background:
+
+        conic-gradient(
+            from 30deg,
+            #FFF1A8,
+            #D99A1E,
+            #FFE9A8,
+            #B97A0E,
+            #FFF1A8,
+            #D99A1E,
+            #FFE9A8,
+            #B97A0E,
+            #FFF1A8
+        );
+
+    box-shadow:
+
+        0 16px 30px rgba(0,0,0,.5),
+
+        0 0 26px rgba(255,190,60,.45),
+
+        0 0 56px rgba(96,81,155,.55),
+
+        inset 0 0 0 2px rgba(255,246,200,.9),
+
+        inset 0 0 0 5px rgba(150,98,10,.5);
+
+    z-index:5;
+}
+
+
+.bulbs{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:6;
+
+    pointer-events:none;
+}
+
+
+.bulb{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:10px;
+    height:10px;
+
+    margin:-5px 0 0 -5px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 30%,
+            #FFFFFF,
+            #FFF0A8 40%,
+            #F0B72F 100%
+        );
+
+    box-shadow:
+
+        0 0 7px 2px rgba(255,226,122,.85),
+
+        0 0 14px 4px rgba(255,190,60,.35);
+
+    animation:
+        blink 1s steps(1,end) infinite;
+}
+
+
+.bulb:nth-child(even){
+
+    animation-delay:-.5s;
+}
+
+
+#widget.spinning .bulb{
+
+    animation-duration:.4s;
+}
+
+
+#widget.spinning .bulb:nth-child(even){
+
+    animation-delay:-.2s;
+}
+
+
+@keyframes blink{
+
+    0%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:.35;
+    }
+}
+
+
+/* Reflejo de cristal sobre la rueda (no gira) */
+
+.glass{
+
+    position:absolute;
+
+    inset:18px;
+
+    border-radius:50%;
+
+    z-index:7;
+
+    pointer-events:none;
+
+    background:
+
+        radial-gradient(
+            ellipse 70% 52% at 32% 17%,
+            rgba(255,255,255,.30),
+            rgba(255,255,255,0) 70%
+        ),
+
+        radial-gradient(
+            ellipse 60% 38% at 70% 96%,
+            rgba(255,255,255,.09),
+            rgba(255,255,255,0) 70%
+        );
+}
+
+
+/* ======================================================
+   RUEDA INTERNA
+
+   Cada casilla i ocupa de i*30° a (i+1)*30°
+   (el degradado arranca en 0deg), así que el número
+   queda en el centro de su casilla.
+   ====================================================== */
+
+#wheel{
+
+    position:relative;
+
+    width:100%;
+    height:100%;
+
+    border-radius:50%;
+
+    overflow:hidden;
+
+    background:
+
+        conic-gradient(
+            from 0deg,
+
+            #6D4AE0 0deg 30deg,
+            #F4631E 30deg 60deg,
+            #0FA3C4 60deg 90deg,
+            #D7264D 90deg 120deg,
+            #9A3FD6 120deg 150deg,
+            #E39A0A 150deg 180deg,
+            #12A36B 180deg 210deg,
+            #E23B95 210deg 240deg,
+            #2A64DB 240deg 270deg,
+            #6FB32B 270deg 300deg,
+            #4B33A8 300deg 330deg,
+            #0E9F9A 330deg 360deg
+        );
+
+    transform:rotate(0deg);
+
+    transition:
+
+        transform 5.6s
+        cubic-bezier(
+            .12,
+            .72,
+            .12,
+            1
+        );
+
+    box-shadow:
+
+        0 0 0 2px #FFE9A8,
+
+        0 0 0 4px #B97A0E,
+
+        0 0 16px 4px rgba(60,35,5,.35);
+}
+
+
+/* Divisores finos metálicos entre casillas */
+
+#wheel::before{
+
+    content:'';
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:10;
+
+    pointer-events:none;
+
+    background:
+
+        repeating-conic-gradient(
+            from -.5deg,
+
+            rgba(255,238,175,.65) 0deg 1deg,
+            transparent 1deg 30deg
+        );
+}
+
+
+/* Profundidad: centro oscuro, brillo medio, borde con sombra */
+
+#wheel::after{
+
+    content:'';
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:11;
+
+    pointer-events:none;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(10,5,30,.45) 0%,
+            rgba(10,5,30,0) 36%,
+            rgba(255,255,255,.10) 74%,
+            rgba(10,5,30,.32) 100%
+        );
+}
+
+
+/* Resalte de la casilla ganadora */
+
+#winWedge{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:12;
+
+    pointer-events:none;
+
+    opacity:0;
+}
+
+
+#winWedge.show{
+
+    animation:
+        winPulse .7s ease-in-out infinite alternate;
+}
+
+
+@keyframes winPulse{
+
+    from{
+        opacity:.3;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+
+/* ======================================================
+   ETIQUETAS (NÚMEROS)
+   ====================================================== */
+
+.labels{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:15;
+
+    pointer-events:none;
+}
+
+
+.label{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:64px;
+
+    height:36px;
+
+    margin-left:-32px;
+    margin-top:-18px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    font-family:'Teko',sans-serif;
+
+    font-size:var(--fs,26px);
+
+    font-weight:700;
+
+    line-height:1;
+
+    color:#fff;
+
+    text-shadow:
+        0 1px 0 rgba(0,0,0,.28),
+        0 2px 6px rgba(0,0,0,.5);
+
+    transform-origin:
+        50% 50%;
+
+    transition:
+        font-size .25s ease,
+        color .25s ease;
+}
+
+
+.label.win{
+
+    font-size:calc(var(--fs,26px) + 6px);
+
+    color:#FFF1B0;
+
+    text-shadow:
+        0 1px 0 rgba(0,0,0,.3),
+        0 0 14px rgba(255,214,90,.95),
+        0 0 26px rgba(255,190,60,.6);
+}
+
+
+/* ======================================================
+   CENTRO (ESTRELLA)
+   ====================================================== */
+
+.center{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:80px;
+    height:80px;
+
+    margin-left:-40px;
+    margin-top:-40px;
+
+    border-radius:50%;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #FFF6C8,
+            #E0A526 45%,
+            #8A5A08
+        );
+
+    box-shadow:
+
+        0 6px 14px rgba(0,0,0,.5),
+
+        0 0 0 2px #FFE9A8,
+
+        0 0 0 4px #B97A0E,
+
+        0 0 22px rgba(255,200,70,.5);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    z-index:25;
+}
+
+
+.center::before{
+
+    content:'';
+
+    position:absolute;
+
+    inset:11px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 28%,
+            #8A74E8,
+            #3B2A7A 55%,
+            #1E1248
+        );
+
+    box-shadow:
+
+        inset 0 2px 4px rgba(255,255,255,.28),
+
+        inset 0 -4px 8px rgba(0,0,0,.4);
+}
+
+
+.center svg{
+
+    position:relative;
+
+    display:block;
+
+    filter:
+        drop-shadow(0 0 5px rgba(255,214,90,.85));
+}
+
+
+/* ======================================================
+   RESULTADO
+   ====================================================== */
+
+#popup{
+
+    position:absolute;
+
+    left:50%;
+    bottom:10px;
+
+    transform:
+
+        translateX(-50%)
+        translateY(15px);
+
+    width:max-content;
+
+    min-width:290px;
+    max-width:470px;
+
+    padding:12px 28px 11px;
+
+    text-align:center;
+
+    border-radius:16px;
+
+    border:1.5px solid rgba(255,226,122,.85);
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(62,42,130,.97),
+            rgba(20,12,52,.97)
+        );
+
+    box-shadow:
+
+        0 12px 30px rgba(0,0,0,.55),
+
+        0 0 0 4px rgba(255,214,90,.14),
+
+        0 0 26px rgba(255,200,70,.4),
+
+        inset 0 1px 0 rgba(255,255,255,.22);
+
+    opacity:0;
+
+    transition:
+
+        opacity .3s ease,
+        transform .3s ease;
+
+    z-index:50;
+}
+
+
+#popup.show{
+
+    opacity:1;
+
+    transform:
+
+        translateX(-50%)
+        translateY(0);
+}
+
+
+#popupUser{
+
+    max-width:410px;
+
+    margin:0 auto 7px;
+
+    padding-bottom:8px;
+
+    border-bottom:1px solid rgba(255,226,122,.35);
+
+    font-size:19px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    color:#FFF1C2;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    text-shadow:
+        0 2px 4px rgba(0,0,0,.45);
+}
+
+
+#popupPrize{
+
+    font-family:'Teko',sans-serif;
+
+    font-size:46px;
+
+    line-height:1.05;
+
+    font-weight:700;
+
+    color:#FFE27A;
+
+    text-shadow:
+
+        0 2px 4px rgba(0,0,0,.4),
+
+        0 0 18px
+        rgba(255,214,90,.7);
+}
+
+
+#popupInfo{
+
+    margin-top:2px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    letter-spacing:1.5px;
+
+    color:#CFD3F7;
+}
+
+
+#popupInfo .net.pos{
+    color:#6BE8A0;
+}
+
+#popupInfo .net.neg{
+    color:#FF7C8F;
+}
+
+#popupInfo .net.even{
+    color:#FFE27A;
+}
+
+
+html{color-scheme:dark;background:transparent}.no-motion #wheel{transition:none!important}.no-motion .bulb{animation:none!important}
+</style>
+
+<style>:root{color-scheme:normal!important}html,body{background-color:transparent}</style></head>
+
+
+<body>
+
+
+<div id="widget">
+
+
+    <div class="subtitle">
+        ★ RULETA ★
+    </div>
+
+
+    <div id="wheelWrap">
+
+
+        <div class="pointer">
+
+            <div class="shape"></div>
+
+            <div class="gem"></div>
+
+        </div>
+
+
+        <div class="wheelOuter">
+
+
+            <div
+                class="bulbs"
+                id="bulbs"
+            ></div>
+
+
+            <div class="glass"></div>
+
+
+            <div id="wheel">
+
+
+                <div id="winWedge"></div>
+
+
+                <div
+                    class="labels"
+                    id="labels"
+                ></div>
+
+
+                <div class="center">
+
+                    <svg
+                        width="34"
+                        height="34"
+                        viewBox="0 0 24 24"
+                    >
+                        <polygon
+                            points="12,2 15,9 22,9.5 16.5,14 18.5,21.5 12,17.5 5.5,21.5 7.5,14 2,9.5 9,9"
+                            fill="#FFD65A"
+                            stroke="#8A5A08"
+                            stroke-width="1"
+                        />
+                    </svg>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div id="popup">
+
+        <div id="popupUser">
+            USUARIO
+        </div>
+
+        <div id="popupPrize">
+            GANÓ 100
+        </div>
+
+        <div id="popupInfo"></div>
+
+    </div>
+
+</div>
+
+
+<script src="/client.js"></script><script src="/spin.js"></script>
+
+</body>
+</html>
+

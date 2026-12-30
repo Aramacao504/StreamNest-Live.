@@ -1,0 +1,15 @@
+.countdown-panel{font-family:var(--fl-font);color:var(--fl-text)}
+.countdown-panel .countdown-current{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;margin-bottom:16px;border-bottom:1px solid var(--fl-line);flex-wrap:wrap}
+.countdown-panel [data-timer-clock]{font:600 38px/1.2 var(--fl-font);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.countdown-panel [data-timer-state]{font:500 14px/1.4 var(--fl-font);color:var(--fl-secondary)}
+.countdown-panel :is(.countdown-controls,.countdown-save){display:flex;gap:12px;flex-wrap:wrap}
+.countdown-panel [data-timer-form]{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.countdown-panel [data-timer-form]>label{display:flex;flex-direction:column;gap:8px;font:500 14px/1.5 var(--fl-font);margin:0}
+.countdown-panel [data-timer-form]>label>:is(input,select){width:100%;box-sizing:border-box}
+.countdown-panel [data-timer-form] .countdown-color{flex-direction:row;align-items:center;justify-content:space-between}
+.countdown-panel [data-timer-form] .countdown-color input{width:64px;height:40px;padding:4px;border:1px solid var(--fl-line);background:var(--fl-input);border-radius:var(--fl-radius-control)}
+.countdown-panel .countdown-help,.countdown-panel [data-timer-note]{font:400 13px/1.55 var(--fl-font);color:var(--fl-secondary);margin:12px 0;overflow-wrap:anywhere}
+.countdown-panel [data-timer-form] .countdown-help{margin:0}
+.countdown-panel [data-timer-note]{min-height:20px;margin-top:20px}
+.countdown-panel [data-timer-note].countdown-error{color:var(--fl-error)}
+@media(max-width:720px){.countdown-panel [data-timer-clock]{font-size:34px}.countdown-panel [data-timer-form] .countdown-color input{height:44px}}

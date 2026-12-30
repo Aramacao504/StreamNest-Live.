@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" data-streamnest-interface="notifications">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StreamNest · Notificaciones</title><script src="/desk-theme.js"></script><link rel="stylesheet" href="/likes-fonts.css">
+
+
+
+
+
+
+
+<link rel="stylesheet" href="editor.css"><link rel="stylesheet" href="/interface.css"><link rel="stylesheet" href="/desk-tokens.css"></head>
+
+<body>
+
+<div id="notificacion" data-icono="moneda">
+
+    <!-- Calabaza difuminada de fondo -->
+    <div class="calabaza-fondo" aria-hidden="true">
+        
+    </div>
+
+    <!-- Araña colgando -->
+    <div class="arana" aria-hidden="true">
+        
+    </div>
+
+    <!-- Murciélagos -->
+    <div class="murcielago m1" aria-hidden="true"></div>
+    <div class="murcielago m2" aria-hidden="true"></div>
+    <div class="murcielago m3" aria-hidden="true"></div>
+
+    <!-- ICONO -->
+    <div class="icono">
+        <!-- Moneda de puntos (la original) -->
+        
+
+        <!-- Reloj (cooldown) -->
+        
+
+        <!-- Advertencia (aviso / error) -->
+        
+
+        <!-- Info -->
+        
+
+        <!-- Ayuda -->
+        
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="contenido">
+        <div class="titulo" id="titulo">
+            ¡Tus puntos!
+        </div>
+
+        <!-- Para !score (el original) -->
+        <div class="mensaje" id="bloquePuntos">
+            <span class="usuario" id="usuario">StreamNest_Test</span>
+            <span>tiene</span>
+            <span class="cantidad" id="puntos">5,000</span>
+            <span>puntos</span>
+        </div>
+
+        <!-- Para avisos (cooldown, errores, !ayuda, ...) -->
+        <div class="aviso" id="bloqueAviso" style="display:none">
+            <span class="aviso-usuario" id="avisoUsuario"></span><span class="aviso-texto" id="avisoTexto"></span>
+        </div>
+        <ul class="lineas" id="avisoLineas" style="display:none"></ul>
+    </div>
+
+</div>
+
+
+<!-- Panel de prueba: SOLO aparece si la URL lleva ?test -->
+<div id="panelTest">
+    <div class="panel-titulo">PRUEBA DE AVISOS</div>
+    <div class="panel-estado" id="panelEstado">StreamNest: conectando...</div>
+    <label><input type="checkbox" id="soloLocal"> Pruebas solo en esta pestaña (sin puntos)</label>
+    <button data-prueba="puntos">!score</button>
+    <button data-prueba="cooldown">Espera antes de repetir</button>
+    <button data-prueba="saldo">Sin saldo</button>
+    <button data-prueba="aviso">Aviso de juego</button>
+    <button data-prueba="info">Uso</button>
+    <button data-prueba="ayuda">!ayuda</button>
+    <button data-prueba="nombre">Nombre largo</button>
+    <button data-prueba="todos">Todos en cola</button>
+    <div class="panel-nota" id="panelNota"></div>
+</div>
+
+
+
+
+<script src="/client.js"></script><script src="asset-loader.js"></script><script src="runtime.js"></script><script src="publisher.js"></script><script src="editor-layout.js"></script><script src="editor.js"></script></body>
+</html>
+

@@ -1,0 +1,27 @@
+{
+  "name": "streamnest",
+  "version": "0.63.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0 <25"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test test/*.test.ts test/*.test.mjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@andresaya/edge-tts": "1.9.1",
+    "ws": "8.22.0"
+  },
+  "optionalDependencies": {
+    "tiktok-live-connector": "2.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "@types/ws": "8.18.1",
+    "typescript": "5.9.3"
+  },
+  "license": "AGPL-3.0-only"
+}

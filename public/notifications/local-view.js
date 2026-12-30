@@ -1,0 +1,4 @@
+(()=>{let revision=Number(document.querySelector('meta[name="streamnest-local-revision"]')?.content||0),busy=false,pending=revision;
+ async function refresh(value){pending=Number(value)||0;if(busy||pending===revision)return;busy=true;try{const response=await fetch('/api/notifications/live',{cache:'no-store'});if(!response.ok)throw Error('Diseño local no disponible');const html=await response.text(),next=Number(new DOMParser().parseFromString(html,'text/html').querySelector('meta[name="streamnest-local-revision"]')?.content||0);await StreamNestView.installPublishedHTML(html);revision=next;}catch(error){console.warn(error.message);}finally{busy=false;if(pending!==revision)setTimeout(()=>refresh(pending),3000);}}
+ window.StreamNestLocalView={refresh};if(streamnestLiveState)refresh(streamnestLiveState.notificationRevision);
+})();

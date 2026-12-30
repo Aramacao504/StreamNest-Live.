@@ -1,0 +1,27 @@
+#gameSettingsFields .game-settings-disclosure{margin:20px 0 0;border-top:1px solid var(--fl-line)}
+#gameSettingsFields summary{font:600 16px/1.4 var(--fl-font);padding:16px 0;cursor:pointer;list-style-position:inside}
+#gameSettingsFields .game-settings-body{padding-bottom:16px}
+#gameSettingsFields :is(.game-settings-scope,.game-settings-help){font:400 13px/1.5 var(--fl-font);color:var(--fl-secondary);margin:8px 0 16px}
+#gameSettingsFields form>label{display:flex;flex-direction:column;gap:8px;font:500 14px/1.5 var(--fl-font);margin:16px 0}
+#gameSettingsFields input{width:100%;min-width:0;box-sizing:border-box}
+#gameSettingsFields .game-policy-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(70px,1fr);gap:10px 12px;border:1px solid var(--fl-line);border-radius:var(--fl-radius-control);padding:12px;margin:16px 0;min-width:0}
+#gameSettingsFields .game-policy-row legend{font:600 14px/1.4 var(--fl-font);padding:0 5px;color:var(--fl-text)}
+#gameSettingsFields .game-policy-row label{display:flex;flex-direction:column;gap:8px;margin:0;min-width:0;font:400 13px/1.4 var(--fl-font);color:var(--fl-secondary)}
+#gameSettingsFields .game-policy-row output{grid-column:1/-1;font:500 13px/1.4 var(--fl-font);color:var(--fl-secondary);font-variant-numeric:tabular-nums}
+#gameSettingsFields .game-policy-average{display:block;border-top:1px solid var(--fl-line);padding-top:16px;margin:16px 0;font:400 14px/1.5 var(--fl-font);color:var(--fl-secondary)}
+#gameSettingsFields .game-settings-actions{display:flex;flex-wrap:wrap;gap:12px}
+#gameSettingsFields [data-policy-status]{font:400 13px/1.5 var(--fl-font);color:var(--fl-secondary);overflow-wrap:anywhere;min-height:20px;margin:16px 0}
+#gameSettingsFields .game-policy-error{color:var(--fl-error)}
+@media(max-width:720px){#gameSettingsFields .game-policy-row{gap:12px}#gameSettingsFields .game-settings-actions>*{flex:1 1 160px}}
+/* 0.64 · Apariencia del juego: mismo aspecto que el bloque de costo y premios. */
+.game-appearance-panel .game-settings-disclosure{margin:20px 0 0;border-top:1px solid var(--fl-line)}
+.game-appearance-panel summary{font:600 16px/1.4 var(--fl-font);padding:16px 0;cursor:pointer;list-style-position:inside}
+.game-appearance-panel .game-settings-body{padding-bottom:16px}
+.game-appearance-panel .game-settings-help{font:400 13px/1.5 var(--fl-font);color:var(--fl-secondary);margin:8px 0 16px}
+.game-appearance-panel form label{display:flex;flex-direction:column;gap:8px;font:500 14px/1.5 var(--fl-font);margin:16px 0}
+.game-appearance-panel form label.game-look-check{flex-direction:row;align-items:center;gap:10px}
+.game-appearance-panel input:not([type=checkbox]){width:100%;min-width:0;box-sizing:border-box}
+.game-appearance-panel input[type=checkbox]{width:18px;height:18px;margin:0}
+.game-appearance-panel output{font-variant-numeric:tabular-nums;color:var(--fl-secondary)}
+.game-appearance-panel .game-settings-actions{display:flex;flex-wrap:wrap;gap:12px}
+.game-appearance-panel [data-look-status]{font:400 13px/1.5 var(--fl-font);color:var(--fl-secondary);overflow-wrap:anywhere;min-height:20px;margin:16px 0}

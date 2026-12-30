@@ -1,0 +1,131 @@
+/* STREAMNEST desk: UI chrome only. An overlay document has no data-streamnest-interface. */
+html[data-streamnest-interface][data-desk-theme="light"]{
+ --fl-night:#f5f3fb;--fl-canvas:#f5f3fb;--fl-glow:#60519b;--fl-lilac:#c5bfde;--fl-ice:#cbd0f5;
+ --fl-surface:#fff;--fl-surface-solid:#fff;--fl-raised:#f0edf7;--fl-input:#fff;
+ --fl-text:#171321;--fl-secondary:#625871;--fl-muted:#70657d;
+ --fl-accent:#60519b;--fl-accent-ink:#fff;--fl-selected:#ebe6f4;
+ --fl-line:#ded9e9;--fl-line-strong:#aa9cbe;--fl-error:#963d43;--fl-error-bg:#fff0f1;
+ --fl-panel-fill:linear-gradient(#fff,#fff);--fl-corner-border:linear-gradient(135deg,#c5bfde,#e6e0ee 48%,#d7d2ed);
+ --fl-panel-depth:0 8px 26px rgba(40,28,66,.045);
+ --desk-success:#27654e;--desk-success-bg:#e9f4ee;--desk-warning:#7b5b16;--desk-warning-bg:#faf2dd;
+ --desk-monitor:#171321;--desk-monitor-ink:#e8e2f3;--desk-monitor-line:rgba(197,191,222,.15);
+ color-scheme:light;
+}
+html[data-streamnest-interface][data-desk-theme="dark"]{
+ --fl-night:#080808;--fl-canvas:#080808;--fl-glow:#60519b;--fl-lilac:#c5bfde;--fl-ice:#cbd0f5;
+ --fl-surface:#15121c;--fl-surface-solid:#15121c;--fl-raised:#211b2d;--fl-input:#100d16;
+ --fl-text:#f3eff8;--fl-secondary:#c5bfde;--fl-muted:#b4afc9;
+ --fl-accent:#cbd0f5;--fl-accent-ink:#080808;--fl-selected:#2d2440;
+ --fl-line:rgba(197,191,222,.16);--fl-line-strong:#6e608a;--fl-error:#ffc2bc;--fl-error-bg:#301e25;
+ --fl-panel-fill:linear-gradient(#15121c,#15121c);--fl-corner-border:linear-gradient(135deg,rgba(203,208,245,.48),rgba(96,81,155,.12) 48%,rgba(197,191,222,.3));
+ --fl-panel-depth:inset 0 1px 0 rgba(203,208,245,.04);
+ --desk-success:#9bd8b8;--desk-success-bg:#172b23;--desk-warning:#f1d28b;--desk-warning-bg:#2c2619;
+ --desk-monitor:#100d16;--desk-monitor-ink:#e8e2f3;--desk-monitor-line:rgba(197,191,222,.15);
+ color-scheme:dark;
+}
+html[data-streamnest-interface][data-desk-theme]{
+ --fl-font:StreamNestInter,'Segoe UI Emoji','Segoe UI Symbol','Cambria Math','Segoe UI Historic','Segoe UI',sans-serif;
+ --desk-display:StreamNestRajdhani,var(--fl-font);--fl-radius-control:9px;--fl-radius-panel:14px;--fl-control-height:44px;
+ --shell-bg:var(--fl-canvas);--shell-panel:var(--fl-surface-solid);--shell-line:var(--fl-line);--shell-ink:var(--fl-text);--shell-muted:var(--fl-secondary);--shell-accent:var(--fl-accent);
+ --editor-accent:var(--fl-accent);--editor-muted:var(--fl-muted);--editor-error:var(--fl-error);--editor-border:var(--fl-line);--editor-space:16px;
+ --tx:var(--fl-text);--mu:var(--fl-muted);--ac:var(--fl-accent);--ln:var(--fl-line);--in:var(--fl-input);
+ --ink:var(--fl-text);--muted:var(--fl-muted);--line:var(--fl-line);--accent:var(--fl-accent);--panel:var(--fl-surface-solid);
+ font-family:var(--fl-font);scrollbar-color:var(--fl-line-strong) var(--fl-canvas);
+}
+html[data-streamnest-interface][data-desk-theme] body{color:var(--fl-text);font-family:var(--fl-font)}
+html[data-streamnest-interface][data-desk-theme] :is(h1,h2,h3){font-family:var(--desk-display);font-weight:600;letter-spacing:0}
+html[data-streamnest-interface][data-desk-theme] :is(button,input,select,textarea,[contenteditable=true]){font-family:var(--fl-font)}
+html[data-streamnest-interface][data-desk-theme] :is(button,a,input,select,textarea,summary,[contenteditable=true]):focus-visible{outline:3px solid var(--fl-accent);outline-offset:3px}
+html[data-streamnest-interface][data-desk-theme] :is(input:not([type=color]):not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,[contenteditable=true]){background:var(--fl-input)!important;color:var(--fl-text)!important;border-color:var(--fl-line-strong)!important}
+html[data-streamnest-interface][data-desk-theme] :is(input,textarea)::placeholder{color:var(--fl-muted);opacity:1}
+html[data-streamnest-interface][data-desk-theme] :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--fl-accent)}
+html[data-streamnest-interface][data-desk-theme] :is(.primary,.f-primary,.bt.pr){background:var(--fl-accent)!important;color:var(--fl-accent-ink)!important;border-color:var(--fl-accent)!important}
+html[data-streamnest-interface][data-desk-theme] :is(.secondary,.bt:not(.pr),.f-preview-button){background:var(--fl-input)!important;color:var(--fl-text)!important;border-color:var(--fl-line-strong)!important}
+html[data-streamnest-interface][data-desk-theme] :is(.field-help,.home-footnote,.hint,.asset-hint,.composition-help){color:var(--fl-secondary)}
+html[data-streamnest-interface][data-desk-theme] :is(.editor-status,.message-example,.action-impact){background:var(--fl-raised);color:var(--fl-secondary);border-color:var(--fl-line)}
+html[data-streamnest-interface][data-desk-theme] :is(.editor-status[data-state=error],.field-error,.form-errors){background:var(--fl-error-bg);color:var(--fl-error);border-color:var(--fl-error)}
+html[data-streamnest-interface][data-desk-theme] :is(.source-pill,.source-badge,.asset-origin){color:var(--fl-secondary);background:var(--fl-raised);border-color:var(--fl-line)}
+html[data-streamnest-interface][data-desk-theme] .command-state{color:var(--fl-secondary);background:var(--fl-input);border-color:var(--fl-line-strong)}
+html[data-streamnest-interface][data-desk-theme] :is(.command-state.on,.message-token){color:var(--fl-accent);background:var(--fl-selected);border-color:var(--fl-line-strong)}
+
+/* Likes editor iframe: .pn is the property menu, not the browser source. */
+html[data-streamnest-interface="likes"][data-desk-theme],html[data-streamnest-interface="likes"][data-desk-theme] body{background:var(--fl-canvas)!important}
+html[data-streamnest-interface="likes"][data-desk-theme] :is(.pn,.hd,.ft,details.g,.ad){background:var(--fl-surface-solid)!important;color:var(--fl-text);border-color:var(--fl-line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-streamnest-interface="likes"][data-desk-theme] :is(.hd,.ft){background:var(--fl-raised)!important}
+html[data-streamnest-interface="likes"][data-desk-theme] :is(.tab,.xb,.ch button){color:var(--fl-secondary)}
+html[data-streamnest-interface="likes"][data-desk-theme] :is(.tab.on,.xb:hover){color:var(--fl-text)}
+html[data-streamnest-interface="likes"][data-desk-theme] .tab.on{border-color:var(--fl-accent)}
+html[data-streamnest-interface="likes"][data-desk-theme] :is(.seg button.on,.ch button.on){background:var(--fl-accent)!important;color:var(--fl-accent-ink)!important;border-color:var(--fl-accent)!important}
+html[data-streamnest-interface="likes"][data-desk-theme] .th button{background:var(--fl-input);color:var(--fl-text);border-color:var(--fl-line)}
+html[data-streamnest-interface="likes"][data-desk-theme] :is(.th button.on,.ad.on){border-color:var(--fl-accent);box-shadow:0 0 0 1px var(--fl-accent)}
+html[data-streamnest-interface="likes"][data-desk-theme] :is(.d,.u){color:var(--fl-muted)}
+html[data-streamnest-interface="likes"][data-desk-theme] :is(.lg,.nw){background:var(--fl-accent);color:var(--fl-accent-ink)}
+html[data-streamnest-interface="likes"][data-desk-theme] .swt input{background:var(--fl-line-strong)}
+html[data-streamnest-interface="likes"][data-desk-theme] .swt input:checked{background:var(--fl-accent)}
+html[data-streamnest-interface="likes"][data-desk-theme] .swt input:checked::after{background:var(--fl-accent-ink)}
+
+/* Notifications editor: only properties, toolbar and stage surround. */
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor{background:var(--fl-surface-solid);color:var(--fl-text);border-color:var(--fl-line)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor :is(.f-head,.f-editor-savebar){background:var(--fl-raised);color:var(--fl-text);border-color:var(--fl-line)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor :is(.f-editor-group,.f-section,.f-theme,.f-button,.f-deco-note,.f-deco,.f-icon-option){background:var(--fl-surface-solid);color:var(--fl-text);border-color:var(--fl-line)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor :is(.f-field,.f-head p,#fConnection,.f-save-scope,.f-editor-savebar output,.f-deco-note){color:var(--fl-secondary)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor :is(.f-theme[aria-pressed=true],.f-button[aria-pressed=true]){background:var(--fl-selected);color:var(--fl-text);border-color:var(--fl-accent)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor a{color:var(--fl-accent)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor .f-editor-group>summary{color:var(--fl-text);background:var(--fl-surface-solid)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor .f-editor-group[open]>summary{color:var(--fl-text);background:var(--fl-raised)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor .f-motion-demo p{color:var(--fl-secondary)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor :is(#fOwnIconUse,.f-motion-demo button){background:var(--fl-accent)!important;color:var(--fl-accent-ink)!important;border-color:var(--fl-accent)!important}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestStage{background:var(--desk-monitor);color:var(--desk-monitor-ink)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestStage :is(.f-stage-head small,.f-stage-foot,#fManualToolbar){color:var(--desk-monitor-ink)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestStage :is(.f-preview-controls select,#fManualReset){background:var(--fl-input);color:var(--fl-text);border-color:var(--fl-line-strong)}
+
+/* Editor chrome shares the chosen theme; widget artwork and preview documents do not. */
+html[data-streamnest-interface="app"][data-desk-theme] #studio :is(.canvas-toolbar,.document-bar,.inspector-tabs){background:var(--fl-surface-solid)!important;color:var(--fl-text);border-color:var(--fl-line)!important}
+html[data-streamnest-interface="app"][data-desk-theme] #studio :is(.tool-label,.background-control,.inspector-heading p){color:var(--fl-secondary)!important}
+html[data-streamnest-interface="app"][data-desk-theme] #studio :is(.canvas-tools,.canvas-edit-tools) :is(.fit-button,.icon-button){background:var(--fl-input)!important;color:var(--fl-text)!important;border-color:var(--fl-line-strong)!important}
+html[data-streamnest-interface="app"][data-desk-theme] #studio :is(.canvas-tools,.canvas-edit-tools) :is(.fit-button,.icon-button):hover{background:var(--fl-selected)!important;border-color:var(--fl-accent)!important}
+html[data-streamnest-interface="app"][data-desk-theme] #studio #zoomValue{color:var(--fl-text)!important}
+html[data-streamnest-interface="app"][data-desk-theme] #studio .tool-divider{background:var(--fl-line-strong)}
+html[data-streamnest-interface="app"][data-desk-theme] #studio .cursor-icon{background:var(--fl-selected);color:var(--fl-accent);border-color:var(--fl-line-strong)}
+html[data-streamnest-interface="app"][data-desk-theme] #studio .inspector-tabs button{background:transparent!important;color:var(--fl-secondary)!important}
+html[data-streamnest-interface="app"][data-desk-theme] #studio .inspector-tabs :is(button.selected,button[aria-selected=true]){color:var(--fl-text)!important;border-color:var(--fl-accent)}
+html[data-streamnest-interface="app"][data-desk-theme] #studio .inspector-tabs :is(button.selected,button[aria-selected=true])::after{background:var(--fl-accent)!important}
+html[data-streamnest-interface="app"][data-desk-theme] :is(.text-button,.create-widget-button,.editor-back){color:var(--fl-accent)!important}
+html[data-streamnest-interface="app"][data-desk-theme] .notifications-bar strong{color:var(--fl-text)!important}
+html[data-streamnest-interface="app"][data-desk-theme] .notifications-bar span{color:var(--fl-secondary)!important}
+html[data-streamnest-interface="app"][data-desk-theme] .notifications-bar button{background:var(--fl-input)!important;color:var(--fl-text)!important;border-color:var(--fl-line-strong)!important}
+html[data-streamnest-interface="app"][data-desk-theme] .notifications-bar button[aria-expanded=true]{background:var(--fl-selected)!important;color:var(--fl-text)!important;border-color:var(--fl-accent)!important}
+
+html[data-streamnest-interface="likes"][data-desk-theme] #bd .selection-editor{background:var(--fl-raised);color:var(--fl-text);border-color:var(--fl-line-strong)}
+html[data-streamnest-interface="likes"][data-desk-theme] #bd .selection-editor>b{color:var(--fl-text)}
+html[data-streamnest-interface="likes"][data-desk-theme] :is(.tabs,.seg,.stc){background:var(--fl-raised);color:var(--fl-text);border-color:var(--fl-line)}
+html[data-streamnest-interface="likes"][data-desk-theme] :is(.l,.seg button,.dz){color:var(--fl-secondary)}
+html[data-streamnest-interface="likes"][data-desk-theme] .dz{background:var(--fl-input);border-color:var(--fl-line-strong)}
+html[data-streamnest-interface="likes"][data-desk-theme] .dz b{color:var(--fl-text)}
+html[data-streamnest-interface="likes"][data-desk-theme] .selection-editor input:invalid{outline-color:var(--fl-error)}
+html[data-streamnest-interface="likes"][data-desk-theme] .col input[type=color]{border-color:var(--fl-line-strong)}
+html[data-streamnest-interface="likes"][data-desk-theme] .swt input:not(:checked)::after{background:var(--fl-surface-solid)}
+
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor :is(#fOwnIconThumb,.f-motion-demo){background:var(--fl-raised);color:var(--fl-secondary);border-color:var(--fl-line)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor #fOwnIconStatus{color:var(--fl-secondary)}
+html[data-streamnest-interface="notifications"][data-desk-theme] #streamnestEditor :is(.f-icon-option[aria-pressed=true],.f-deco[aria-pressed=true]){background:var(--fl-selected);color:var(--fl-text);border-color:var(--fl-accent)}
+
+/* 0.64 · Tema claro: textos y bordes lilas heredados del diseño oscuro quedaban casi invisibles sobre blanco. Solo afecta al tema claro de la interfaz; los overlays no cambian. */
+html[data-streamnest-interface][data-desk-theme="light"] :is(details.widget-category>summary,#generalMotionPreferences>summary,.command-bot-panel details>summary,.widget-menu-section>legend,.prepare-list a,.token-buttons button,.page-heading em,.ranking b,.local-tag,.catalog-tabs button[aria-pressed=true]){color:var(--fl-accent)}
+html[data-streamnest-interface][data-desk-theme="light"] :is(#simulate .quick button,.rank-frame-choice span){color:var(--fl-text)}
+html[data-streamnest-interface][data-desk-theme="light"] :is(.catalog-tabs button,.message-example span,.inspector-note){color:var(--fl-secondary)}
+html[data-streamnest-interface][data-desk-theme="light"] :is(#dropped,.home-section-title h2 span,label.check small,#messageLength){color:var(--fl-muted)}
+html[data-streamnest-interface][data-desk-theme="light"] .catalog-tabs button{border-color:var(--fl-line-strong)}
+html[data-streamnest-interface][data-desk-theme="light"] .catalog-tabs button[aria-pressed=true]{background:var(--fl-selected);border-color:var(--fl-accent)}
+html[data-streamnest-interface=app][data-desk-theme="light"] #mainContent :is(.card-copy,.edit-widget):not([role=switch]){background:var(--fl-input);border-color:var(--fl-line-strong);color:var(--fl-text)}
+html[data-streamnest-interface][data-desk-theme="light"] .live-detail{color:var(--fl-secondary)!important}
+html[data-streamnest-interface="app"][data-desk-theme="light"] #widgets .catalog-preview-label{color:var(--desk-monitor-ink)}
+
+/* 0.64 · Letra mínima de 12px en etiquetas y textos secundarios de la interfaz (antes 8–11px). No afecta a overlays ni vistas previas. */
+html[data-streamnest-interface="app"][data-desk-theme] :is(#studyNavigation .nav-label,#sourceBadge,.widget-origin,.catalog-preview-label,.inspector-note,.local-tag,.message-token,#dropped,.rank-frame-choice span,.spotify-eyebrow,#messageLength,.widget-menu-section>legend,label.check small,#ranking li>b,#ranking li>span,.overlay-address .eyebrow,.canvas-label>span,#overlayHint){font-size:12px}
+html[data-streamnest-interface="app"][data-desk-theme] body #studyNavigation .nav-item .nav-label{max-width:none}
+
+/* 0.64 · Clave gratuita de Euler Stream en Conexión. */
+html[data-streamnest-interface="app"][data-desk-theme] #signKeyBox{margin-top:22px;padding-top:18px;border-top:1px solid var(--fl-line)}
+html[data-streamnest-interface="app"][data-desk-theme] #signKeyBox>summary{cursor:pointer;font-weight:600;color:var(--fl-text);min-height:24px}
+html[data-streamnest-interface="app"][data-desk-theme] #signKeyState,html[data-streamnest-interface="app"][data-desk-theme] #tiktokDetail{font-size:12px;overflow-wrap:anywhere}

@@ -1,0 +1,4 @@
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+
+
+https://scripts.sil.org/OFL

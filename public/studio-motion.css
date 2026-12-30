@@ -1,0 +1,16 @@
+/* Only the local studio shell. Browser sources retain their saved design/motion. */
+html[data-streamnest-interface=app] body .sidebar .nav-item.active::before{animation:streamnest-light-on 240ms ease-out}
+@keyframes streamnest-light-on{from{opacity:.25;transform:scaleY(.65)}to{opacity:1;transform:scaleY(1)}}
+html[data-streamnest-interface=app] #mainContent :is(.primary,.secondary){transition:background-color 130ms ease-out,border-color 130ms ease-out,color 130ms ease-out,transform 100ms ease-out}
+html[data-streamnest-interface=app] #mainContent button:is(.primary,.secondary):active:not(:disabled){transform:scale(.985)}
+html[data-streamnest-interface=app] #home .live52-gauge-fill{transition:stroke-dashoffset 280ms ease-out}
+html[data-streamnest-interface=app] .editor-status[data-state=saved]{animation:streamnest-save-confirmed 200ms ease-out}
+@keyframes streamnest-save-confirmed{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ html[data-streamnest-interface=app] *,html[data-streamnest-interface=app] *::before,html[data-streamnest-interface=app] *::after{animation:none!important;transition:none!important}
+ html[data-streamnest-interface=app] body .sidebar .nav-item.active::before{animation:streamnest-gentle-feedback 100ms ease-out!important}
+ html[data-streamnest-interface=app] .editor-status[data-state=saved]{animation:streamnest-gentle-feedback 100ms ease-out!important}
+ html[data-streamnest-interface=app] #mainContent :is(.primary,.secondary){transition:background-color 80ms ease-out,border-color 80ms ease-out,color 80ms ease-out!important}
+ html[data-streamnest-interface=app] #mainContent button:is(.primary,.secondary):active:not(:disabled){transform:none}
+}
+@keyframes streamnest-gentle-feedback{from{opacity:.8}to{opacity:1}}

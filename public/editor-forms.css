@@ -1,0 +1,44 @@
+/* Shared editor feedback: same approved violet palette, explicit readable states. */
+:root{--editor-accent:#c4a7ff;--editor-muted:#b8b3c7;--editor-error:#ffc2bc;--editor-border:#ffffff20;--editor-space:16px}
+.commands-layout{grid-template-columns:minmax(0,1fr) minmax(360px,420px)}
+.command-editor{font-size:13px}.command-editor label{font-size:13px;line-height:1.5}.command-row small{font-size:12px;color:var(--editor-muted)}
+.editor-status{margin:var(--editor-space) 0;padding:10px 12px;border:1px solid var(--editor-border);border-radius:10px;color:var(--editor-muted);font-size:12px;line-height:1.5;background:#ffffff04}
+.editor-status[data-state=dirty],.editor-status[data-state=saving]{color:#e4d7ff;border-color:#c4a7ff55;background:#c4a7ff0b}
+.editor-status[data-state=saved]{color:#e4d7ff}.editor-status[data-state=error]{color:var(--editor-error)}
+.form-errors{padding:14px;border:1px solid #ffc2bc77;border-radius:12px;background:#3d202c;color:var(--editor-error);margin:16px 0;line-height:1.5}
+.form-errors strong{display:block;font-size:13px}.form-errors button{display:block;text-align:left;background:none;border:0;color:inherit;text-decoration:underline;padding:7px 0;font-size:12px;white-space:normal}
+.field-error{color:var(--editor-error);font-size:12px;line-height:1.5;margin:7px 0 0}
+.command-editor [aria-invalid=true]{border-color:var(--editor-error)}
+.action-impact{padding:13px 15px;margin:16px 0;border:1px solid #c4a7ff33;border-radius:12px;background:#c4a7ff08;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.action-impact strong{color:#e4d7ff}.action-impact p{margin:6px 0;color:var(--editor-muted)}
+.command-editor .field-help{font-size:12px;line-height:1.6;color:var(--editor-muted)}.command-editor small.field-help{display:block;margin-top:7px}
+.draft-discard{margin-top:10px}.command-editor button{min-height:36px}.command-editor :is(input,select){min-height:40px}
+:is(button,a,input,select,[contenteditable],.form-errors):focus-visible{outline:2px solid var(--editor-accent);outline-offset:3px}
+.command-editor .token-buttons button{font-size:11px;line-height:1.4}.command-editor .fields{align-items:start}
+@media(max-width:1100px){.commands-layout{grid-template-columns:minmax(0,1fr)}.command-editor{max-width:760px;width:100%}}
+@media(prefers-reduced-motion:reduce){.command-editor *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.sequence-step{padding:8px 0;border-bottom:1px solid #ffffff12}.sequence-step [aria-pressed=true]{border-color:#c4a7ff;color:#dbcaff}.message-example p{white-space:pre-line}
+
+#commandHistory p{white-space:pre-line;overflow-wrap:anywhere}
+.general-preferences{margin:24px 0 8px;padding:16px 0;border-top:1px solid #c4a7ff30}
+.general-preferences>summary{cursor:pointer;color:#ded0f3;font-size:13px;font-weight:600;line-height:1.5}
+.general-preferences>.field-help,.alert-save-scope{font-size:12px;line-height:1.6;color:#c6b9d6}
+.general-preferences>summary:focus-visible{outline:2px solid #c4a7ff;outline-offset:4px}
+.general-preferences[hidden],.general-preferences:has(#config[hidden]){display:none}
+.command-workspace{min-width:0;align-self:start}
+#commands .command-workspace>.command-editor{width:100%;max-width:none}
+.command-test-open{margin:8px 0}.command-workspace .command-test-panel{margin-top:0;padding:20px}
+.command-workspace .command-test-panel>h2{font-size:20px;margin-top:20px}
+.command-test-feedback{margin-top:20px;padding-top:16px;border-top:1px solid #c4a7ff35}
+.command-test-feedback strong{font-size:14px;color:#e7dcf8}
+.command-test-feedback p{font-size:14px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.command-test-feedback small{font-size:12px;line-height:1.5;color:#c6b9d6}
+.command-workspace .field-help{font-size:12px;line-height:1.6}
+.command-workspace [hidden]{display:none!important}
+.command-bot-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;padding:20px 0;margin:0 0 20px;border-bottom:1px solid #c4a7ff35;align-items:center}
+.command-bot-panel h2{font-size:18px;margin:0 0 8px}.command-bot-panel p{margin:4px 0;font-size:13px;line-height:1.6;color:#c6b9d6}
+.command-bot-panel #botState{font-size:14px;color:#e7ddf4}.command-bot-panel details,.command-bot-panel #botSaveStatus{grid-column:1/-1}
+.command-bot-panel summary{cursor:pointer;color:#d5baff;font-size:13px}.command-bot-panel details p{max-width:78ch}
+.command-bot-panel button{min-height:44px}.command-bot-panel #botSaveStatus:empty{display:none}
+@media(max-width:540px){.command-bot-panel{grid-template-columns:minmax(0,1fr)}.command-bot-panel button{width:100%}}

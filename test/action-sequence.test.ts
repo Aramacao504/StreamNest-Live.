@@ -1,0 +1,27 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';
+import {Store} from '../src/store.ts';import {saveAction,listActions} from '../src/actions.ts';import {saveCommand} from '../src/commands.ts';import {simulate} from '../src/events.ts';import {readSequence} from '../public/action-sequence.js';import {createApp} from '../src/server.ts';import {commandNotification} from '../src/notifications.ts';
+const response=JSON.stringify({version:1,steps:[{kind:'response',message:'Hola {usuario}: {argumentos}'},{kind:'points',message:'Saldo {puntos}'},{kind:'help',message:''}]});
+function setup(s:Store){const action=saveAction(s.db,{name:'Bienvenida completa',kind:'sequence',response});saveCommand(s.db,{trigger:'!bienvenida',name:'Bienvenida',actionId:action.id,cost:10,cooldown:30,enabled:true});return action;}
+function event(s:Store,id:string){return {...simulate({kind:'comment',userId:'fan',name:'QA1',text:'!bienvenida amigos'},s.session('simulator')),id};}
+test('secuencia: limita pasos/textos y rechaza juegos, anidación, esperas y código como acciones',()=>{
+ assert.equal(readSequence(response).steps.length,3);
+ for(const bad of ['{}','null',JSON.stringify({version:1,steps:[]}),JSON.stringify({version:1,steps:Array(6).fill({kind:'help',message:''})}),JSON.stringify({version:1,steps:[{kind:'spin',message:''}]}),JSON.stringify({version:1,steps:[{kind:'response',message:'Hola',delay:100}]}),JSON.stringify({version:1,steps:[{kind:'response',message:'x'.repeat(501)}]}),JSON.stringify({version:1,steps:Array(4).fill({kind:'response',message:'x'.repeat(500)})})])assert.throws(()=>readSequence(bad));
+});
+test('secuencia: orden, saldo después de un único cobro, cooldown y repetición idempotente',()=>{
+ const s=new Store(':memory:');try{setup(s);s.apply(simulate({kind:'like',amount:100,userId:'fan',name:'QA1'},s.session('simulator')));const e=event(s,'welcome'),result=s.ingest(e).execution!;
+ assert.equal(result.receipt.cost,10);assert.equal(result.receipt.balanceAfter,91);assert.ok(result.receipt.message.startsWith('Hola QA1: amigos\nSaldo 91\nComandos: '));assert.ok(result.receipt.message.includes('!bienvenida'));assert.equal(result.game,undefined);assert.equal(s.ingest(e).applied,false);assert.equal(s.db.prepare('SELECT sum(delta) n FROM command_movements').get()!.n,-10);
+ assert.match(s.ingest(event(s,'cooldown')).execution!.receipt.message,/Espera/);const note=commandNotification(result.receipt);assert.equal(note.evento,'Notificacion');assert.equal(note.mensaje,result.receipt.message);assert.equal(s.snapshot().games.length,0);
+ }finally{s.close();}
+});
+test('secuencia: fallo de comprobante revierte todos los pasos, puntos y evento',()=>{
+ const s=new Store(':memory:');try{setup(s);s.apply(simulate({kind:'like',amount:100,userId:'fan',name:'QA1'},s.session('simulator')));const e=event(s,'rollback');s.db.exec("CREATE TRIGGER fail_sequence BEFORE INSERT ON command_receipts BEGIN SELECT RAISE(ABORT,'qa'); END");assert.throws(()=>s.ingest(e));assert.equal(s.snapshot().ranking[0].points,100);assert.equal(s.db.prepare('SELECT count(*) n FROM command_movements').get()!.n,0);assert.equal(s.db.prepare('SELECT count(*) n FROM command_cooldowns').get()!.n,0);s.db.exec('DROP TRIGGER fail_sequence');assert.equal(s.ingest(e).execution!.receipt.balanceAfter,91);
+ }finally{s.close();}
+});
+test('secuencia: persiste tras reinicio y editar mensajes conserva costos de comandos vinculados',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'streamnest-sequence-')),path=join(dir,'qa.sqlite');let s=new Store(path);try{const action=setup(s);s.close();s=new Store(path);assert.equal(listActions(s.db).find(a=>a.id===action.id)!.response,response);const changed=JSON.stringify({version:1,steps:[{kind:'response',message:'Bienvenido {usuario}'}]});saveAction(s.db,{...action,response:changed});s.apply(simulate({kind:'like',amount:100,userId:'fan',name:'QA1'},s.session('simulator')));const receipt=s.ingest(event(s,'new')).execution!.receipt;assert.equal(receipt.message,'Bienvenido QA1');assert.equal(receipt.cost,10);assert.throws(()=>saveAction(s.db,{...action,response:'{}'}));assert.equal(listActions(s.db).find(a=>a.id===action.id)!.response,changed);
+ }finally{s.close();rmSync(dir,{recursive:true});}
+});
+test('secuencia API: guardar protegido y ejecutar por comentario simulado',async()=>{
+ const app=createApp(':memory:');try{const origin=await app.listen(0),{token}=await(await fetch(origin+'/api/session')).json();const post=(path:string,body:unknown,auth=true)=>fetch(origin+'/api/'+path,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...(auth?{'X-StreamNest-Token':token}:{})},body:JSON.stringify(body)});const body={name:'Saludos',kind:'sequence',response};assert.equal((await post('actions/save',body,false)).status,403);const r=await post('actions/save',body);assert.equal(r.status,200);const {savedAction}=await r.json();assert.equal((await post('commands/save',{name:'Saludos',trigger:'!saludos',actionId:savedAction.id,cost:0,cooldown:0,enabled:true})).status,200);const result=await(await post('simulate',{kind:'comment',name:'QA1',userId:'fan',text:'!saludos equipo'})).json();assert.ok(result.commandHistory[0].message.startsWith('Hola QA1: equipo\nSaldo 1\nComandos: '));assert.equal((await post('actions/save',{...savedAction,response:'{}'})).status,400);
+ }finally{await app.close();}
+});

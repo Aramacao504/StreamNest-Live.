@@ -1,0 +1,15 @@
+import type {DatabaseSync} from 'node:sqlite';
+export const DEFAULT_RANKING={orientation:'vertical',frameFirst:'original',frameSecond:'original',frameThird:'original',view:'rotate',likesTitle:'TOP LIKES',giftsTitle:'TOP REGALOS',pointsTitle:'TOP PUNTOS',accent:'#d8c9ff',first:'#ffe19a',second:'#e3e4f1',third:'#e8b58d',background:'#181522',opacity:0,radius:20,font:'system',fontSize:15,layout:'portrait',header:true,portraits:true,crown:true,scores:true,dots:true} as const;
+export type RankingAppearance={[K in keyof typeof DEFAULT_RANKING]:typeof DEFAULT_RANKING[K] extends number?number:typeof DEFAULT_RANKING[K] extends boolean?boolean:string};
+export function validateRankingAppearance(raw:unknown):RankingAppearance{
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Diseño del ranking inválido');const input=raw as Record<string,unknown>;const v={orientation:'vertical',frameFirst:'original',frameSecond:'original',frameThird:'original',...input} as Record<string,unknown>;
+ if(Object.keys(v).some(k=>!Object.hasOwn(DEFAULT_RANKING,k)))throw Error('Opción del ranking no disponible');
+ for(const k of ['likesTitle','giftsTitle','pointsTitle'])if(typeof v[k]!=='string'||!String(v[k]).trim()||String(v[k]).length>32)throw Error('Escribe títulos de hasta 32 caracteres');
+ for(const k of ['accent','first','second','third','background'])if(typeof v[k]!=='string'||!/^#[0-9a-f]{6}$/i.test(String(v[k])))throw Error('Elige colores válidos');
+ for(const [k,min,max] of [['opacity',0,100],['radius',0,40],['fontSize',12,20]] as const)if(typeof v[k]!=='number'||!Number.isInteger(v[k])||v[k]<min||v[k]>max)throw Error('Valor del ranking fuera de rango: '+k);
+ for(const [k,allowed] of Object.entries({orientation:['vertical','horizontal'],frameFirst:['original','none','laurel','royal','ruby','emerald','silver','bronze'],frameSecond:['original','none','laurel','royal','ruby','emerald','silver','bronze'],frameThird:['original','none','laurel','royal','ruby','emerald','silver','bronze'],view:['rotate','likes','diamonds','points'],font:['system','inter','rajdhani','georgia'],layout:['portrait','cards']}))if(!allowed.includes(String(v[k])))throw Error('Estilo del ranking no disponible');
+ for(const k of ['header','portraits','crown','scores','dots'])if(typeof v[k]!=='boolean')throw Error('Activa o desactiva las opciones del ranking');
+ return {...v,...Object.fromEntries(['likesTitle','giftsTitle','pointsTitle'].map(k=>[k,String(v[k]).trim()]))} as RankingAppearance;
+}
+export function readRankingAppearance(db:DatabaseSync):RankingAppearance{const row=db.prepare("SELECT value FROM settings WHERE key='ranking-appearance-v1'").get();return row?validateRankingAppearance(JSON.parse(String(row.value))):{...DEFAULT_RANKING};}
+export function saveRankingAppearance(db:DatabaseSync,raw:unknown){const value=validateRankingAppearance(raw);db.prepare('INSERT INTO settings VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run('ranking-appearance-v1',JSON.stringify(value));return value;}
